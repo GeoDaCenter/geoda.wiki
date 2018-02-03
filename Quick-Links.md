@@ -1,0 +1,1 @@
+Issue List: https://github.com/GeoDaCenter/geoda/issues
