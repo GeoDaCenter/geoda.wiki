@@ -44,6 +44,18 @@ GeoDa (lixun910) https://github.com/lixun910/geoda
   + 运行build.bat (路径: geoda/BuildTools/Windows/build.bat)
 
   + 确保build.bat 成功执行 （了解GeoDa依赖的各种开发库）
+```
+GeoDa 
+ |_ _ _ GDAL
+ |       |_ _ Xerces
+ |       |_ _ GEOS
+ |       |_ _ Proj4
+ |_ _ _ wxWidgets
+ |_ _ _ Boost
+ |_ _ _ BLAS, CLPACK
+ |_ _ _ curl
+ |_ _ _ libiconv
+```
 
   + 打开 GeoDa2017.sln 项目，成功进行Debug编译
 
