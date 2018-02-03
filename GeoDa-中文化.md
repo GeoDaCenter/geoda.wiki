@@ -50,11 +50,23 @@ GeoDa
  |       |_ _ Xerces
  |       |_ _ GEOS
  |       |_ _ Proj4
+ |       |_ _ freeXL
+ |       |_ _ SQLite3
+ |       |_ _ SpatiaLite
+ |       |_ _ PostgreSQL client
+ |       |_ _ MySQL client
+ |       |_ _ Oracle client
+ |       |_ _ ArcSDE client
+ |       |...
  |_ _ _ wxWidgets
  |_ _ _ Boost
  |_ _ _ BLAS, CLPACK
  |_ _ _ curl
  |_ _ _ libiconv
+ |_ _ _ EXPAT
+ |_ _ _ JSON
+ |_ _ _ Eigen3
+ | ...
 ```
 
   + 打开 GeoDa2017.sln 项目，成功进行Debug编译
