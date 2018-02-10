@@ -14,12 +14,18 @@
 * https://github.com/orgs/GeoDaCenter/teams/wuhan
 * Wechat
 
+## 项目进度
+
+* https://github.com/GeoDaCenter/geoda/projects/1
+
+## wiki
+
+* https://github.com/GeoDaCenter/geoda/wiki/GeoDa-%E4%B8%AD%E6%96%87%E5%8C%96
+
 ## 主要资源
 
 * GeoDa官网： https://geodacenter.github.io/
 * GeoDa主源代码库： https://github.com/GeoDaCenter/geoda
-* GeoDa中文化wiki: https://github.com/GeoDaCenter/geoda/wiki/GeoDa-%E4%B8%AD%E6%96%87%E5%8C%96
-* 中文项目进度：https://github.com/GeoDaCenter/geoda/projects/1
 * GeoDa团队： https://github.com/orgs/GeoDaCenter/teams
 * 芝加哥大学空间数据科学中心： http://spatial.uchicago.edu
 
