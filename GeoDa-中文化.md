@@ -9,6 +9,11 @@
 秦昆
 张东映 ???
 
+## 讨论区
+
+*https://github.com/orgs/GeoDaCenter/teams/wuhan
+*Wechat
+
 ## 主要资源
 
 * GeoDa官网： https://geodacenter.github.io/
