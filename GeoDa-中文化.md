@@ -24,6 +24,9 @@
 
 武汉大学团队创建Github账户，并由李迅将所有开发者用户加入GeoDaCenter。
 
+~~GeoDa wuhan team创建~~ https://github.com/orgs/GeoDaCenter/teams/wuhan/
+~~GeoDa contribution 指南~~ https://github.com/GeoDaCenter/geoda/wiki/Contributing-Guidelines
+
 ### 2/9/2018 (未完成)
 
 1. 武汉大学团队初步掌握使用Github进行开发
