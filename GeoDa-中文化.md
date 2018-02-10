@@ -25,9 +25,10 @@
 武汉大学团队创建Github账户，并由李迅将所有开发者用户加入GeoDaCenter。
 
 ~~GeoDa wuhan team创建~~ https://github.com/orgs/GeoDaCenter/teams/wuhan/
+
 ~~GeoDa contribution 指南~~ https://github.com/GeoDaCenter/geoda/wiki/Contributing-Guidelines
 
-### 2/9/2018 (未完成)
+### 2/9/2018 (基本完成)
 
 1. 武汉大学团队初步掌握使用Github进行开发
 
@@ -40,8 +41,8 @@ GeoDa (Master) https://github.com/GeoDaCenter/geoda
  |
 GeoDa (lixun910) https://github.com/lixun910/geoda
   |
-  |___GeoDa (张东映) ???
-  |
+  |___GeoDa (zhangdongying) https://github.com/zhangdongying/geoda
+  |___GeoDa (lbb220) https://github.com/lbb220/geoda
   |
 ```
 
@@ -83,3 +84,11 @@ GeoDa
 
   + 打开 GeoDa2017.sln 项目，成功进行Debug编译
 
+### 2/23/2018 (未完成)
+
+1. 走通这个例子：https://wxwidgets.info/wxtranslation/
+
+参考： https://wiki.wxwidgets.org/Internationalization
+http://docs.wxwidgets.org/2.8.8/wx_internationalization.html
+
+2. 用"wxrc"工具从XRC文件中提取需要翻译的Strings，按照上面的例子(流程)来进行翻译工作
