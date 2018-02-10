@@ -11,8 +11,8 @@
 
 ## 讨论区
 
-*https://github.com/orgs/GeoDaCenter/teams/wuhan
-*Wechat
+* https://github.com/orgs/GeoDaCenter/teams/wuhan
+* Wechat
 
 ## 主要资源
 
