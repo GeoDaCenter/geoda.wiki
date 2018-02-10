@@ -13,7 +13,8 @@
 
 * https://github.com/orgs/GeoDaCenter/teams/wuhan
 * Wechat
-![](https://user-images.githubusercontent.com/2423887/36057968-984c53d4-0dd3-11e8-910c-783cacd5de24.jpg)
+
+![](https://user-images.githubusercontent.com/2423887/36057979-d58e4c16-0dd3-11e8-9b54-36980925241b.jpg)
 
 ## 项目进度
 
