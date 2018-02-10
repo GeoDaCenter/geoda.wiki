@@ -22,7 +22,7 @@
 
 ## wiki
 
-* https://github.com/GeoDaCenter/geoda/wiki/GeoDa-%E4%B8%AD%E6%96%87%E5%8C%96
+* https://github.com/GeoDaCenter/geoda/wiki/GeoDa-Release-Instructions
 
 ## 主要资源
 
