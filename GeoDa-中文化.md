@@ -101,6 +101,9 @@ GeoDa
 
 1. 走通这个例子：https://wxwidgets.info/wxtranslation/
 
+新建一个vs工程，然后用wxwidgets library 来走通这个例子
+有问题这里讨论
+
 参考： https://wiki.wxwidgets.org/Internationalization
 http://docs.wxwidgets.org/2.8.8/wx_internationalization.html
 
