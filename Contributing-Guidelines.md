@@ -1,6 +1,8 @@
 
 Note: for now, since we don't have an automation testing platform, please fork geoda repo from https://github.com/lixun910/geoda (branch dev1.9), and @lixun910 will be responsible for checking the contributions before commit the contributions to official geoda repo: https://github.com/GeoDaCenter/geoda
 
+Coding standard: even though the existing project is not strictly following, but we encourage to follow the coding standard here: https://gist.github.com/lefticus/10191322
+
 ## Steps:
 
 1. Use Github desktop client (suggested) to fork geoda repo from https://github.com/lixun910/geoda
