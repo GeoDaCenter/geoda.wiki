@@ -22,6 +22,6 @@
 #### Nice to haves:
 
 1. Experience with C, Python, Java and Node.js.
-2. Experience with cross-platform application frameworks such as wxWidgets.
+2. Experience with cross-platform application frameworks （e.g. wxWidgets).
 3. Knowledge of GIS, spatial data analysis (e.g. GeoDa, PySAL).
 4. Knowledge of or past experience working within an agile environment.
