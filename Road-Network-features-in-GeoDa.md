@@ -40,7 +40,7 @@ For example, with the Chicago_road.shp file loaded in GeoDa as a working layer, 
 
 If the Chicago community boundary data is the working layer, and Chicago_road.shp file is loaded as a second layer. By using the same Table->Spatial Join feature, one can compute how many roads are within each community area. The results will be saved as a new column in Chicago community boundary data. The integer values in this column indicate the counting of roads in each community area.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/7.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/8.png|alt=octocat|width=100]]
 
 #### 1.3 Save road/network dataset.
 
@@ -48,26 +48,27 @@ At most time, the raw road/network datasets are fetched from OpenStreetMap or Ti
 
 For example, one can select the "residential" type roads, or select the roads that only in certain communities. Then, use menu "File->Save Selected As", one can save selected roads into a new file.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/8.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/9.png|alt=octocat|width=100]]
 
 ### 2. Create Weights from Road/Network data
 
 Unlike creating weights using point/polygon dataset, when user clicks “Create” button in “Weights Manager”, there will be no "Weights Creating dialog". Instead, a message box will be popup to inform users that GeoDa will create weights using the basic topology of the roads/network. Click “Yes” button, a gal weights will be created.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/9.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/10.png|alt=octocat|width=100]]
 
 Each road, which is either a linestring or multi-linestring, might consists of several line segments (see above figure of LineString/MultiLineString definition). When create a weights file, GeoDa will detect if two roads are connected or intersected via at least one shared vertex, which guarantees the `accessibility` of the two roads. If they are connected, GeoDa will treat these two roads as neighbors.
 
 > The **accessibility** is important when create spatial weights for roads/network data. In most road network data from OpenStreetMap, two roads might be very close but do NOT share any vertex(node). For example, a north-bound highway and a south-bound highway in a same area. In this case, the distance between the two roads can not be used to determine the neighborhood relationship. Another example is a bridge cross-over a perpendicular road underneath. The bridge intersects the underneath road visually, however they don't share a vertex at the cross location and they can not be treated as "neighbors". 
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/10.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/11.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/12.png|alt=octocat|width=100]]
 
 ### 3. Snap Points to Road Network.  
 
 This feature is a special version of “Spatial Join” with a case of computing how many points (events) occurred on each road. In detail, each point will be computed close to which road, and it will be snapped to a road it is close to, then counting how many points are “snapped” on each road. This is useful when you study events like car accidents, or crimes that happened on roads. For example, the "man_points.shp" dataset is a collection of car accidents happened in Manhattan city during a certain time period. In GeoDa, we can load the "man_roads.shp" dataset as working layer, and "man_points.shp" as a second layer.  One can use "Menu->Tools->OpenStreetMap->Snap Points to Roads", to compute how many car accident events were on each road. The results are saved in a new column "SC". One can use this new column to create an "Equal Interval" map (see screenshot) to analyze the spatial patterns of the car accidents.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/11.png|alt=octocat|width=100]]
-[[https://github.com/lixun910/images/blob/master/geoda_road/12.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/13.png|alt=octocat|width=100]]
+
 
 ### 4. Download OSM roads from OpenStreetMap
 
@@ -75,7 +76,7 @@ This will allow GeoDa users to download OSM road networks for a given area and s
 
 One can use “Menu->Tools->OpenStreetMap->Download OSM data” to download OSM data. For example, one can load their existing data (e.g. Chicago community boundary data), and then access "Download OSM data" function, then the “Bounding box” in the popup dialog will be filled with values that extracted from current working layer. After click OK, GeoDa will prompt user to specify a file path to store the results.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/13.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/14.png|alt=octocat|width=100]]
 
 ### 5. Exploratory Travel Heat Map 
 
@@ -83,15 +84,14 @@ With a road/network dataset loaded as a working layer, GeoDa can build a graph (
 
 By using the Graph structure and the dijkstra shortest path algorithm, GeoDa can create a “travel heat map” on the fly. To create such a map, the geographical area of current working layer is first divided into small hexagons. One can specify the radius of hexagon in the configuration dialog of "Travel Heat Map". One can also specify other information like specify road type field, and speed limitation if they prefer a travel time instead of travel length.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/14.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/15.png|alt=octocat|width=100]]
 
 GeoDa will compute a travel cost from every hexagon to a “start location” (where the green map marker is). The travel cost could be either the travel length (in meters) or travel time (in seconds). Different color will be assigned to hexagons with different travel cost. There are 10 different colors associated with 10 different categories of travel cost. The smaller travel cost with lighter color; the larger travel cost with darker color.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/15.png|alt=octocat|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/16.png|alt=octocat|width=100]]
 
 Default "start location" is at the center of the map, but one can change the "start location" by right click and choose “Set Start Location” to create different travel heat map on-the-fly. Left click on the map, one can see the shortest path computed by the Dijkstra shortest path algorithm from "start location" to the mouse position.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/16.png|alt=octocat|width=100]]
 [[https://github.com/lixun910/images/blob/master/geoda_road/17.png|alt=octocat|width=100]]
 
 This is first implemented to verify the Dijkstra shortest path algorithm used in “contracts” project to compute large distance matrix. We can see some issues of applying Dijkstra shortest path algorithm on OSM roads, which I think is caused by the quality of the OSM roads data, and the inaccurate “speed limit” information. It is definitely a useful tool to get a sense of the road/network and travel cost from different locations in an exploratory approach. 
