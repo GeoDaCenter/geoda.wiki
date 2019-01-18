@@ -11,23 +11,33 @@ In this release (dev1.9_osm), the main purpose is to allow GeoDa to read/write, 
 ![](http://help.arcgis.com/en/geodatabase/10.0/sdk/arcsde/images/lines.jpg)
 
 #### 1.1 GeoDa can load and visualize Linestring/Multilinestring dataset. 
-To load a road/network dataset, one just drag-n-drop related file to GeoDa. For example: the man_road.shp (Manhattan's road/network data downloaded from OpenStreetMap and in the format of ESRI shapefile) in the screenshot
+To load a road/network dataset, one just drag-n-drop related file to GeoDa. For example: one can drag and drop the man_road.shp (Manhattan's road/network data downloaded from OpenStreetMap and in the format of ESRI shapefile, shown in the screenshot below) to GeoDa’s Connect to Datasource dialog. 
 [[https://github.com/lixun910/images/blob/master/geoda_road_2.png|width=100]]
 
-Once the file has been loaded in GeoDa, the roads/network will be rendered in a map window. With proper projection information (e.g. a .prj file), one can add a basemap layer (e.g. Carto light) and the road/network will be projected onto selected basemap layer. 
+Once you load the file in GeoDa, the roads/network will be rendered in a map window. With proper projection information (e.g. a .prj file), one can add a basemap layer (e.g. Carto light) and the road/network will be projected onto selected basemap layer. 
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/3.png|width=100]]
 
-All map operations (e.g. zoom, pan, select etc.), basic file operations (e.g. save, save-as, save-selected-as etc.), and table operations (e.g. spatial join, selection tool etc.) in GeoDa work on road/network data. Exploratory analysis in GeoDa can be applied on road/network data with tabular data. GeoDa's brushing and linking provides an exploratory approach to analyze the road/network data. For example, in the screenshot below, a percentile map is created using "length" field, and the roads with length `<1%` and `1%-10%` are highlighted if shift-click on the legend `<1%` and `1%-10%`.
+All map operations (e.g. zoom, pan, select etc.), basic file operations (e.g. save, save-as, save-selected-as etc.), and table operations (e.g. spatial join, selection tool etc.) in GeoDa work on road/network data. 
+
+Exploratory analysis in GeoDa can be applied on road/network data with tabular data. GeoDa's brushing and linking provides an exploratory approach to analyze the road/network data. For example, in the screenshot below, a percentile map is created using the "length" field, and the roads with length `<1%` and `1%-10%` are highlighted by shift-clicking on the legends `<1%` and `1%-10%` on the left side of the map window.
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/4.png|width=100]]
 
 
-#### 1.2 GeoDa can add a line dataset as a new layer.
+#### 1.2 Add a road/network dataset as a new layer.
 
-Spatial Join in GeoDa also works road/network data. If one load another polygon data (e.g. the NYC data in GeoDa's sample-data panel) as a second layer, spatial join can be used to count how many roads/line segments are within areas.
+Road/Network dataset can be added as a new layer in GeoDa for visualization and analysis purpose. For example, by click the “+” button on the toolbar in a map window, one can add a road/network dataset. GeoDa will automatically project the road/network to the working layer (the first map/dataset loaded in GeoDa) if the projections are different bewteen the layers.
+
+[[figure]]
+
+For spatial analysis, one can add a road layer and a zip code area data in GeoDa, by applying spatial join on the two layers, one can compute (1) how many roads are in each zip code area, and (2) which zip code area is associated with which road.
+
+For example, with the Man_road.shp file loaded in GeoDa as working layer, one can load the NYC polygon data via GeoDa's sample-data panel as a second layer. From the screenshot, you can see that there are three areas covered the roads. By using Table->Sptial Join, one can select the loaded area data (NYC) and area id field “code”, then click the
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/5.png|width=100]]
+
+To spatial join can be used to count how many roads are within areas.
 
 #### 1.3 GeoDa can save Linestring/Multilinestring dataset.
 
@@ -78,4 +88,3 @@ Now, using the same 46k query points and the road networks data in Chicago (58,3
 Screen Shot 2019-01-10 at 5.08.13 PM.png
 
 Something still under working: GeoDa will need a format to save a large distance matrix (or any other large weights file). I am working on HDF-5 format now.
-
