@@ -10,7 +10,7 @@ In this release (dev1.9_osm), the main purpose is to allow GeoDa to read/write, 
 
 ![](http://help.arcgis.com/en/geodatabase/10.0/sdk/arcsde/images/lines.jpg)
 
-#### 1.1 GeoDa can load and visualize Linestring/Multilinestring dataset. 
+#### 1.1 Load and visualize Road/Network dataset. 
 To load a road/network dataset, one just drag-n-drop related file to GeoDa. For example: one can drag and drop the man_road.shp (Manhattan's road/network data downloaded from OpenStreetMap and in the format of ESRI shapefile, shown in the screenshot below) to GeoDa’s Connect to Datasource dialog. 
 [[https://github.com/lixun910/images/blob/master/geoda_road_2.png|width=100]]
 
@@ -25,27 +25,30 @@ Exploratory analysis in GeoDa can be applied on road/network data with tabular d
 [[https://github.com/lixun910/images/blob/master/geoda_road/4.png|width=100]]
 
 
-#### 1.2 Add a road/network dataset as a new layer.
+#### 1.2 Add a road/network dataset as a new layer & Spatial join
 
-Road/Network dataset can be added as a new layer in GeoDa for visualization and analysis purpose. For example, by click the “+” button on the toolbar in a map window, one can add a road/network dataset. GeoDa will automatically project the road/network to the working layer (the first map/dataset loaded in GeoDa) if the projections are different bewteen the layers.
+Road/Network dataset can be added as a new layer in GeoDa for visualization and analysis purpose. For example, by click the “+” button on the toolbar in a map window, one can add a road/network dataset. GeoDa will automatically project the road/network to the `working layer` (the first map/dataset loaded in GeoDa) if the projections are different bewteen the layers.
+> A **working layer** is the first map or dataset you loaded in GeoDa. It is called working layer, because only the tabular data of working layer can be used to do exploratory data analysis and spatial regression in GeoDa. All other layers loaded later in GeoDa are used for visualization and spatial join only.
 
 [[figure]]
 
-For spatial analysis, one can add a road layer and a zip code area data in GeoDa, by applying spatial join on the two layers, one can compute (1) how many roads are in each zip code area, and (2) which zip code area is associated with which road.
+For spatial analysis, one can add a road layer and an area(polygon) data in GeoDa. The polygon data added as a second layer can be used as a reference layer for visualization purpose. Moreover, by applying spatial join on the two layers, one can compute (1) how many roads are in each zip code area, and (2) which road belongs to which area(polygon).
 
-For example, with the Man_road.shp file loaded in GeoDa as working layer, one can load the NYC polygon data via GeoDa's sample-data panel as a second layer. From the screenshot, you can see that there are three areas covered the roads. By using Table->Sptial Join, one can select the loaded area data (NYC) and area id field “code”, then click the
+For example, with the Chicago_road.shp file loaded in GeoDa as a working layer, one can load the Chicago community boundary data (polygons) as a second layer. By using Table->Sptial Join, one can select the loaded boundary data and run spatial join to compute which road belongs to which community area in Chicago. The results will be saved as a new column in Chicago_road tabular data. The values in this column represent the id of community area in Chicago.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/5.png|width=100]]
+[[figure]]
 
-To spatial join can be used to count how many roads are within areas.
+If the Chicago community boundary data is the working layer, and Chicago_road.shp file is loaded as a second layer. By using the same Table->Spatial Join feature, one can compute how many roads are within each community area. The results will be saved as a new column in Chicago community boundary data. The integer values in this column indicate the counting of roads in each community area.
 
-#### 1.3 GeoDa can save Linestring/Multilinestring dataset.
+[[figure]]
 
-For example, one can select and save the "residential" type roads into another file for further analysis:
+#### 1.3 Save road/network dataset.
 
-[[https://github.com/lixun910/images/blob/master/geoda_road/4.png|width=100]]
+At most time, the raw road/network datasets are fetched from OpenStreetMap or Tiger/lines. Those dataset are not fitting perfectly into your research problem or are simply not aligned well with other existing dataset. Using GeoDa, it becomes easy to visualize the raw road/network data. One can do simple query operations on road/network dataset in GeoDa to filter the raw dataset and save the query results to a new dataset for further analysis.
 
-Then, use menu "File->Save Selected As", one can save selected "residential" roads into another file.
+For example, one can select the "residential" type roads, or select the roads that only in certain communities. Then, use menu "File->Save Selected As", one can save selected roads into a new file.
+
+[[figure]]
 
 ### 2. Create Weights from Road/Network data
 
