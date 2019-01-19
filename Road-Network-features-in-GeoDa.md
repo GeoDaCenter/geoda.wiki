@@ -67,16 +67,16 @@ Each road, which is either a linestring or multi-linestring, might consists of s
 
 This feature is a special version of “Spatial Join” with a case of computing how many points (events) occurred on each road. In detail, each point will be computed close to which road, and it will be snapped to a road it is close to, then counting how many points are “snapped” on each road. This is useful when analyze events, like car accidents, or crimes, that happen on roads. 
 
-For example, the "man_points.shp" dataset is a collection of car accidents happened in Manhattan city during a certain time period. In GeoDa, we can load the "man_roads.shp" dataset as working layer, and "man_points.shp" as a second layer.  One can use "Menu->Tools->OpenStreetMap->Snap Points to Roads", to compute how many car accident events were on each road. The results are saved in a new column "SC". One can use this new column to create an "Equal Interval" map (see screenshot) to analyze the spatial patterns of the car accidents.
+For example, the "man_points.shp" dataset is a collection of car accidents happened in Manhattan city during a certain time period. In GeoDa, we can load the "man_roads.shp" dataset as working layer, and "man_points.shp" as a second layer.  One can use "Menu->Tools->OpenStreetMap->Snap Points to Roads", to compute how many car accident events were on each road. The results are saved in a new column "SC". One can use this new column to create an "Equal Interval" map (see screenshot) to discover spatial patterns of the car accidents.
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/13.png|alt=octocat|width=100]]
 
 
 ### 4. Download OSM roads from OpenStreetMap
 
-This will allow GeoDa users to download OSM road networks for a given area and saved the data into a ESRI shapefile that can be consumed by GeoDa and other GIS software. GeoDa uses [OSM overpass api](https://wiki.openstreetmap.org/wiki/Overpass_API) to fetch data. The implementation (fetching and parsing) is using C/C++, so it is faster than some python libraries. This feature will be helpful for users who don’t have road/network dataset in hands. We can extend more features like download administrative area data from OpenStreetMap.
+This will allow GeoDa users to download OSM road networks for a given area, and GeoDa can save the data into a ESRI shapefile that can be consumed by GeoDa and other GIS software. GeoDa uses [OSM overpass api](https://wiki.openstreetmap.org/wiki/Overpass_API) to fetch data. The implementation (fetching and parsing) is using C/C++, so it is faster than some python libraries. This feature will be helpful for users who don’t have road/network dataset in hands. We can extend more features like download administrative area data from OpenStreetMap.
 
-One can use “Menu->Tools->OpenStreetMap->Download OSM data” to download OSM data. For example, one can load their existing data (e.g. Chicago community boundary data), and then access "Download OSM data" function, then the “Bounding box” in the popup dialog will be filled with values that extracted from current working layer. After click OK, GeoDa will prompt user to specify a file path to store the results.
+For example, one can load their existing data (e.g. Chicago community boundary data), and then access “Menu->Tools->OpenStreetMap->Download OSM data”. In the popup dialog, the “Bounding box” in the popup dialog will be filled with values that extracted from current working layer. After click OK, GeoDa will prompt user to specify a file path to store the results.
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/14.png|alt=octocat|width=100]]
 
