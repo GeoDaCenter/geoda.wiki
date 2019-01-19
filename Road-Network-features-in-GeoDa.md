@@ -40,7 +40,7 @@ For example, with the Chicago_road.shp file loaded in GeoDa as a working layer, 
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/6.png|alt=octocat|width=100]]
 
-**1.2.1 Spatial Counting**
+**1.2.2 Spatial Counting**
 
 If the Chicago community boundary data is the working layer, and Chicago_road.shp file is loaded as a second layer. By using the same Table->Spatial Join feature, one can compute how many roads are within each community area. The results will be saved as a new column in Chicago community boundary data. The integer values in this column indicate the counting of roads in each community area.
 
