@@ -11,7 +11,7 @@ In this release (dev1.9_osm), the main purpose is to allow GeoDa to read/write, 
 ![](http://help.arcgis.com/en/geodatabase/10.0/sdk/arcsde/images/lines.jpg)
 
 #### 1.1 Load and visualize Road/Network dataset. 
-To load a road/network dataset, one just drag-n-drop related file to GeoDa. For example: one can drag and drop the man_road.shp (Manhattan's road/network data downloaded from OpenStreetMap and in the format of ESRI shapefile, shown in the screenshot below) to GeoDa’s Connect to Datasource dialog. 
+To load a road/network dataset, one just drag-n-drop related file to GeoDa. For example: one can drag and drop the Chicago_road.shp (Chicago’s road/network data downloaded from OpenStreetMap and in the format of ESRI shapefile, shown in the screenshot below) to GeoDa’s Connect to Datasource dialog. 
 [[https://github.com/lixun910/images/blob/master/geoda_road/2.png|width=100]]
 
 Once you load the file in GeoDa, the roads/network will be rendered in a map window. With proper projection information (e.g. a .prj file), one can add a basemap layer (e.g. Carto light) and the road/network will be projected onto selected basemap layer. 
@@ -20,7 +20,7 @@ Once you load the file in GeoDa, the roads/network will be rendered in a map win
 
 All map operations (e.g. zoom, pan, select etc.), basic file operations (e.g. save, save-as, save-selected-as etc.), and table operations (e.g. spatial join, selection tool etc.) in GeoDa work on road/network data. 
 
-Exploratory analysis in GeoDa can be applied on road/network data with tabular data. GeoDa's brushing and linking provides an exploratory approach to analyze the road/network data. For example, in the screenshot below, a percentile map is created using the "length" field, and the roads with length `<1%` and `1%-10%` are highlighted by shift-clicking on the legends `<1%` and `1%-10%` on the left side of the map window.
+Exploratory analysis in GeoDa can be applied on road/network data with tabular data. GeoDa's brushing and linking provides an exploratory approach to analyze the road/network data. For example, one can create an unique value map using “highway” field in Chicago_road table data. Or, in the screenshot below, a percentile map is created using the "length" field in Manhattan’s roads dataset, and the roads with length `<1%` and `1%-10%` are highlighted by shift-clicking on the legends `<1%` and `1%-10%` on the left side of the map window.
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/4.png|width=100]]
 
