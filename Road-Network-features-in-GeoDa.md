@@ -12,7 +12,7 @@ In this release (dev1.9_osm), the main purpose is to allow GeoDa to read/write, 
 
 #### 1.1 Load and visualize Road/Network dataset. 
 To load a road/network dataset, one just drag-n-drop related file to GeoDa. For example: one can drag and drop the man_road.shp (Manhattan's road/network data downloaded from OpenStreetMap and in the format of ESRI shapefile, shown in the screenshot below) to GeoDa’s Connect to Datasource dialog. 
-[[https://github.com/lixun910/images/blob/master/geoda_road_2.png|width=100]]
+[[https://github.com/lixun910/images/blob/master/geoda_road/2.png|width=100]]
 
 Once you load the file in GeoDa, the roads/network will be rendered in a map window. With proper projection information (e.g. a .prj file), one can add a basemap layer (e.g. Carto light) and the road/network will be projected onto selected basemap layer. 
 
@@ -100,7 +100,7 @@ Default "start location" is at the center of the map, but one can change the "st
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/17.png|alt=octocat|width=100]]
 
-This is first implemented to verify the Dijkstra shortest path algorithm used in “contracts” project to compute large distance matrix. We can see some issues of applying Dijkstra shortest path algorithm on OSM roads, which I think is caused by the quality of the OSM roads data, and the inaccurate “speed limit” information. It is definitely a useful tool to get a sense of the road/network and travel cost from different locations in an exploratory approach. 
+This is first implemented to verify the Dijkstra shortest path algorithm used in “contracts” project to compute large distance matrix. It is also a useful tool to get a sense of the road/network and travel cost from different locations in an exploratory approach. 
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/18.png|alt=octocat|width=100]]
 
