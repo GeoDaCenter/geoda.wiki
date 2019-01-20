@@ -123,5 +123,7 @@ For example, with 2 GPU cards, the default GPU ratio is set to 0.2, which means 
 The output of the distance matrix is a simple binary file for testing purpose. HDF-5 will be used to read/write the distance matrix in next release. For reference, there is the structure of the binary file if you want to read it manually:
 
 int (4bytes) number of query points (n_query)
+
 char (1byte) '0' means no query ids, '1' means has query ids // currently only '0' is used, so just skip it
+
 int (4bytes x n_query x n_query) the actual NxN distance matrix
