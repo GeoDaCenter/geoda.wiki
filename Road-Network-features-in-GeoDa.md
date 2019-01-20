@@ -117,3 +117,11 @@ In GeoDa, it is also easy to compute a travel distance matrix. For example, one 
 There is also a CPU+GPU hybrid solution for computing distance matrix implemented in GeoDa. The CPU part uses a `ON(logN)` Dijikstra algorithm, and the GPU part uses a `O(N^2)` algorithm due to a limitation of computational structure on GPU. Since the GPU algorithm is much slower than the CPU algorithm, GeoDa suggest only use GPU+CPU solutions when you have more than 2 GPU cards, and GPU ratio of the task is also need to be tuned manually according to the number of your GPU devices and the performance of your GPU cards. 
 
 For example, with 2 GPU cards, the default GPU ratio is set to 0.2, which means the performance will be 20% faster **ONLY IF GPUs can complete the 20% tasks as faster as CPU complete the 80% tasks**; and you can increase the ratio if you have more GPU cards. This will benefit with a GPU server solution.
+
+[[https://github.com/lixun910/images/blob/master/geoda_road/20.png|alt=octocat|width=100]]
+
+The output of the distance matrix is a simple binary file for testing purpose. HDF-5 will be used to read/write the distance matrix in next release. For reference, there is the structure of the binary file if you want to read it manually:
+
+int (4bytes) number of query points (n_query)
+char (1byte) '0' means no query ids, '1' means has query ids // currently only '0' is used, so just skip it
+int (4bytes x n_query x n_query) the actual NxN distance matrix
