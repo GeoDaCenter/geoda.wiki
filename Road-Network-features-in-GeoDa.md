@@ -62,7 +62,7 @@ Unlike creating weights using point/polygon dataset, when user clicks â€œCreateâ
 
 Each road, which is either a linestring or multi-linestring, might consists of several line segments (see above figure of LineString/MultiLineString definition). When create a weights file, GeoDa will detect if two roads are connected or intersected via at least one shared vertex, which guarantees the `accessibility` of the two roads. If they are connected, GeoDa will treat these two roads as neighbors.
 
-> The **accessibility** is important when create spatial weights for roads/network data. In most road network data from OpenStreetMap, two roads might be very close but do NOT share any vertex(node). For example, as shown in the figure below, there are one east-bound highway segment (blue) and a west-bound (red) highway segment in a same area. In this case, the distance between the two roads can not be used to determine the neighborhood relationship. Another example is a bridge cross-over a perpendicular road underneath. The bridge intersects the underneath road visually, however they don't share a vertex at the cross location and they can not be treated as "neighbors" as well. 
+> The **accessibility** is important when create spatial weights for roads/network data. In most road network data from OpenStreetMap, two roads might be very close but do NOT share any vertex(node). For example, as shown in the figure below, there are one east-bound highway segment (blue) and a west-bound (red) highway segment in a same area. In this case, the distance between the two roads can not be used to determine the neighborhood relationship. Another example is a bridge cross-over a perpendicular road underneath. The bridge intersects the underneath road visually, however they don't share a vertex at the cross location and therefore can not be treated as "neighbors". 
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/11.png|alt=octocat|width=100]]
 [[https://github.com/lixun910/images/blob/master/geoda_road/12.png|alt=octocat|width=100]]
@@ -122,8 +122,10 @@ For example, with 2 GPU cards, the default GPU ratio is set to 0.2, which means 
 
 The output of the distance matrix is a simple binary file for testing purpose. HDF-5 will be used to read/write the distance matrix in next release. For reference, there is the structure of the binary file if you want to read it manually:
 
+```
 int (4bytes) number of query points (n_query)
 
 char (1byte) '0' means no query ids, '1' means has query ids // currently only '0' is used, so just skip it
 
 int (4bytes x n_query x n_query) the actual NxN distance matrix
+```
