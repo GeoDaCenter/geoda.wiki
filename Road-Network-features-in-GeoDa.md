@@ -100,7 +100,7 @@ Default "start location" is at the center of the map, but one can change the "st
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/17.png|alt=octocat|width=100]]
 
-This is first implemented to verify the Dijkstra shortest path algorithm used in “contracts” project to compute large distance matrix. It is also a useful tool to get a sense of the road/network and travel cost from different locations in an exploratory approach. 
+This is implemented to verify the Dijkstra shortest path algorithm used in “contracts” project to compute large distance matrix. It is also a useful tool to get a sense of the road/network and travel cost from different locations in an exploratory approach. 
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/18.png|alt=octocat|width=100]]
 
