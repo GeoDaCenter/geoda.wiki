@@ -110,7 +110,7 @@ Normally, creating a travel distance matrix of a large dataset (e.g. 46k query p
 
 In GeoDa, by constructing an optimized graph structure, one can compute the travel distance matrix using the same dataset in about **12 minutes just using a regular laptop** (MacBook with 4 CPU cores). Another experiment is using a MacPro with 12 CPU cores to complete the same task in about 4 minutes. The performance is about **6x** faster.
 
-In GeoDa, it is also easy to compute a travel distance matrix. For example, one can load a road/network dataset (e.g. chicago_road.shp with 583,357) as a working layer and a query points dataset (e.g. LEHD_blocks.csv) as a second layer. Then use "Table->OpenStreetMap->Compute Travel Distance Matrix" to access this feature. One can configure the "Speed Limit" information and specify field of "highway type", "max speed" and "one-way" in the tabular data of loaded road/network dataset. Click OK, user will be prompted to enter a file path to save the output travel distance matrix.
+In GeoDa, it is also easy to compute a travel distance matrix. For example, one can load a road/network dataset (e.g. chicago_road.shp) as a working layer and a query points dataset (e.g. LEHD_blocks.csv) as a second layer. Then use "Table->OpenStreetMap->Compute Travel Distance Matrix" to access this feature. One can configure the "Speed Limit" information and specify field of "highway type", "max speed" and "one-way" in the tabular data of loaded road/network dataset. Click OK, user will be prompted to enter a file path to save the output travel distance matrix.
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/19.png|alt=octocat|width=100]]
 
