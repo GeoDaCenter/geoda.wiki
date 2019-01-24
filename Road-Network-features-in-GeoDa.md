@@ -32,7 +32,7 @@ Road/Network dataset can be added as a new layer in GeoDa for visualization and 
 
 [[https://github.com/lixun910/images/blob/master/geoda_road/5.png|alt=octocat|width=100]]
 
-For spatial analysis, one can add a road layer and an area(polygon) data in GeoDa. The polygon data added as a second layer can be used as a reference layer for visualization purpose. Moreover, by applying spatial join on the two layers, one can compute (1) how many roads are in each zip code area, and (2) which road belongs to which area(polygon).
+For spatial analysis, one can add a road data and an area(polygon) data in GeoDa. The polygon data added as a second layer can be used as a reference layer for visualization purpose. Moreover, by applying spatial join on the two layers, one can compute (1) how many roads are in each area (e.g. zip code area), and (2) which road belongs to which area(polygon). The first is called "spatial counting" and the second is called "spatial assigning".
 
 **1.2.1 Spatial Assigning**
 
