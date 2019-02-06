@@ -129,3 +129,5 @@ char (1byte) '0' means no query ids, '1' means has query ids // currently only '
 
 int (4bytes x n_query x n_query) the actual NxN distance matrix
 ```
+
+HDF-5 format for distance matrix and generic weights matrix
