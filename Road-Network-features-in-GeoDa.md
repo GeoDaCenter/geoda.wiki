@@ -130,4 +130,8 @@ char (1byte) '0' means no query ids, '1' means has query ids // currently only '
 int (4bytes x n_query x n_query) the actual NxN distance matrix
 ```
 
-HDF-5 format for distance matrix and generic weights matrix
+### 7. HDF-5 Format for Distance Matrix and Generic Weights Matrix
+
+A distance matrix for travel cost is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of distance matrix (e.g. in the example of Chicago above, the size of the matrix could be around 8.7 Gb if saved as raw binary file on a hard disk), HDF-5 format will be adopted for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
+
+Specifically, the 2 dimensional distance matrix will be saved as a 2D matrix dataset in HDF-5 format. Besides, to indicate the relationship between observations, the observation ids will be saved as metadata in HDF-5 format in the order of the row-wise indices.
