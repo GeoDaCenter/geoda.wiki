@@ -172,7 +172,7 @@ The meta-data of the distance matrix/spatial weights are stored as HDF5 Attribut
 The definition of symmetric/asymmetric/square/non-square matrix is borrowed from linear algebra:
 > **Square matrix** is a matrix with the same number of rows and columns. **Symmetric matrix** is a square matrix that is equal to its transpose. **Asymmetric matrix** is a square matrix that at least some elements in the upper triangle are different from the corresponding elements in the lower triangle. **Non-square matrix** is a matrix with different number of rows and columns.
 
-Based on different types of matrix, the distance matrix/spatial weights can be stored in HDF5 Dataset in 3 ways: (1) Symmetrical distance matrix, (2) Asymmetrical distance matrix, and (3) Non-Square distance matrix. When read a HDF5 based distance matrix/spatial weights, the code logic could be
+Based on different types of matrix, the distance matrix/spatial weights can be stored in HDF5 Dataset in 3 ways: (1) Symmetrical distance matrix (which current GeoDa spatial weights can fit in), (2) Asymmetrical distance matrix, and (3) Non-Square distance matrix. When read a HDF5 based distance matrix/spatial weights, the code logic could be
 ``` c++
  attributes = read_attributes();
  if (attributes["is_symmetric"] == true) {
