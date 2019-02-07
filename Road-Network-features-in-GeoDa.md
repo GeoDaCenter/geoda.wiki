@@ -134,7 +134,7 @@ int (4bytes x n_query x n_query) the actual NxN distance matrix
 
 A distance matrix for travel cost (e.g. time or distance) is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of the matrix (e.g. in the example of Chicago above, the size of the matrix is about 8.7 Gb if saved in raw binary file on a hard disk), GeoDa will use HDF5 format for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
 
-Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2) There will be NO HDF5 Group in this file. (3) The distance matrix will be stored in a **HDF5 Dataset**. (4) Any id variables will be stored in other **HDF5 Datasets**. (5) All metadata will be stored as **HDF5 Attribute** of the HDF5 File object. The figure below shows the data structure of HDF5 based distance matrix or spatial weights:
+Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2) There will be NO HDF5 Group in this file. (3) The distance matrix will be stored in a **HDF5 Dataset**. (4)id variables will be stored in other **HDF5 Datasets**. (5) All metadata will be stored as **HDF5 Attribute** of the HDF5 File object. The figure below shows the data structure of HDF5 based distance matrix or spatial weights:
 
 ```
 LEHD_DHEL.h5
