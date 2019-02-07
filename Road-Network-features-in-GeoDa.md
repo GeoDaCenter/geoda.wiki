@@ -141,34 +141,34 @@ LEHD_blocks.h5
   |
   |--LEHD_blocks (2D matrix dataset, Data Type: numeric)
       |
-       -- {is_symmetric: false} (HDF5 Attribute)
+      |-- {rows: 256} (HDF5 Attribute)
+      |-- {columns: 256} (HDF5 Attribute)
 ```
-There is one **HDF5 Attribute** `"is_symmetric"` of this dataset to indicate if this dataset is a symmetric distance matrix. If it is not a symmetric matrix, then the number of dimensions of this **HDF5 Dataset** should be 2. 
 
-#### 7.1 Symmetric distance matrix
-If it is not a symmetric matrix, the **HDF5 Attribute** `"is_symmetric"` should be `true`. For symmetric distance matrix, only the upper diagonal part of the matrix will be flattened and saved in a one-dimensional array HDF5 dataset. The number of dimensions of this **HDF5 Dataset** should be 1.
+#### 7.1 Asymmetric distance matrix
+
+An asymmetric matrix is a square matrix, and have the same number of rows and columns, which refer to the same set of objects. At least some elements in the upper triangle are different from the corresponding elements in the lower triangle. 
+
+
+#### 7.2 Symmetric distance matrix
+A Symmetric matrix is a square matrix that is equal to its transpose. Therefore, only the upper diagonal part of the matrix will be flattened and saved in a one-dimensional array HDF5 dataset. The number of dimensions of this **HDF5 Dataset** should be 1. The length of the 1D array is `rows * columns`
 
 ```
 LEHD_blocks.h5
   |
   |--LEHD_blocks (1D array dataset, Data Type: numeric)
       |
-       -- {is_symmetric: true} (HDF5 Attribute)
+      |-- {rows: 256} (HDF5 Attribute)
+      |-- {columns: 256} (HDF5 Attribute)
 ```
 
-The above example ignores the id variable, which can be used to indicate the relationship between the rows in matrix and observations in original dataset. If there is no additional information of id variable, then one can assume that the origins and destinations of the distance matrix are same, and row indexes are used for both the distance matrix and the original dataset. 
+#### 7.3 Square distance matrix with id variables
 
-Otherwise, (5) the ids of observations should be stored in another 1D **HDF5 Dataset** in the same HDF5 file. (6) The name of this dataset should be defined in the **HDF5 Attribute** of the 2D matrix dataset. This key of this **HDF5 Attribute** is `id_dataset_name`, and the value is the actual dataset name (e.g. ids in following example). For example: 
-```
-LEHD_blocks.h5
-  |
-  |--LEHD_blocks (2D SQUARE matrix dataset, Data Type: numeric)
-  |     |
-  |     |-- {is_symmetric: false} (HDF5 Attribute)
-  |     |-- {id_dataset_name: ids} (HDF5 Attribute)
-  |
-   --ids (1D array dataset, Data Type: Int or String) 
-```
+The above example ignores the id variable, which can be used to indicate the relationship between the rows in matrix and observations in original dataset. If there is no additional information of id variable, then one can assume that the row indexes of origins and destinations from original dataset are used. 
+
+Otherwise, (5) the ids of observations should be stored in another 1D **HDF5 Dataset** in the same HDF5 file. (6) The name of this dataset should be defined in the **HDF5 Attribute** of the 2D matrix dataset. This key of this **HDF5 Attribute** is `id_dataset_name`, and the value is the actual dataset name (e.g. ids in following example). 
+
+There is one **HDF5 Attribute** `"is_symmetric"` of this dataset to indicate if this dataset is a symmetric distance matrix. If it is not a symmetric matrix, the **HDF5 Attribute** `"is_symmetric"` should be `true`. 
 
 If the origins and destinations that are used to compute the travel distance matrix are not same, then both the ids of origins and destinations should be stored in this HDF5 file.
 
@@ -176,17 +176,43 @@ If the origins and destinations that are used to compute the travel distance mat
 // 
 LEHD_blocks.h5
   |
-  |--LEHD_blocks (2D NONSQUARE matrix dataset, Data Type: numeric)
+  |--LEHD_blocks (2D matrix dataset, Data Type: numeric, No. of Dimension: 2, Dimension Size: e.g 256x256)
   |     |
-  |     |-- {is_symmetric: false} (HDF5 Attribute)
-  |     |-- {is_same_od: false} (HDF5 Attribute)
-  |     |-- {id_dataset_name: ids} (HDF5 Attribute)
+  |     |-- {rows: 256} (HDF5 Attribute)
+  |     |-- {columns: 256} (HDF5 Attribute)
+  |     |-- {id_dataset_name: [ids]} (HDF5 Attribute)
   |
-   --ids (2D matrix dataset, Data Type: Int or String) 
+   --ids (1D array dataset, Data Type: Int or String, No. of Dimension: 1, Dimension Size: e.g 256) 
 ```
 
 >The reason that id variables are NOT directly stored in **HDF5 Attribute** is due to the limitations of the "HDF5 Attribute": **Each attribute should be small (generally < 64k)**
  
+#### 7.4 Non-Square distance matrix
+
+Non-square matrix is a matrix with different number of rows and columns (e.g a m-by-n matrix for which m ≠ n). 
+```
+LEHD_blocks.h5
+  |
+  |--LEHD_blocks (2D NONSQUARE matrix dataset, Data Type: numeric)
+        |
+        |-- {rows: 256} (HDF5 Attribute)
+         -- {columns: 128} (HDF5 Attribute)
+```
+
+```
+LEHD_blocks.h5
+  |
+  |--LEHD_blocks (2D NONSQUARE matrix dataset, Data Type: numeric)
+  |     |
+  |     |-- {rows: 256} (HDF5 Attribute)
+  |     |-- {columns: 128} (HDF5 Attribute)
+  |     |-- {id_dataset_name: [row_ids, column_ids]} (HDF5 Attribute)
+  |
+  |--row_ids (1D array dataset, Data Type: Int or String, No. of Dimension: 1, Dimension Size: e.g 256) 
+  |
+   --column_ids (1D array dataset, Data Type: Int or String, No. of Dimension: 1, Dimension Size: e.g 128) 
+```
+
 Other parameters when create a HDF5 distance matrix:
 
 #### 7.1 Chunked Storage
