@@ -130,11 +130,11 @@ char (1byte) '0' means no query ids, '1' means has query ids // currently only '
 int (4bytes x n_query x n_query) the actual NxN distance matrix
 ```
 
-### 7. HDF-5 Format based Distance Matrix and Generic GeoDa Weights
+### 7. HDF-5 based Distance Matrix and Generic GeoDa Weights
 
 A distance matrix for travel cost (e.g. time or distance) is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of the matrix (e.g. in the example of Chicago above, the size of the matrix is about 8.7 Gb if saved in raw binary file on a hard disk), GeoDa will use HDF5 format for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
 
-Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2) There will be NO HDF5 Group in this file. (3) The distance matrix will be stored in a **HDF5 Dataset**. (4) Any id variables will be stored in other **HDF5 Datasets**. (5) All metadata will be stored as **HDF5 Attribute** of HDF5 File object. The figure below shows the data structure of HDF5 based distance matrix or spatial weights:
+Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2) There will be NO HDF5 Group in this file. (3) The distance matrix will be stored in a **HDF5 Dataset**. (4) Any id variables will be stored in other **HDF5 Datasets**. (5) All metadata will be stored as **HDF5 Attribute** of the HDF5 File object. The figure below shows the data structure of HDF5 based distance matrix or spatial weights:
 
 ```
 LEHD_DHEL.h5
@@ -155,6 +155,7 @@ LEHD_DHEL.h5
    --DHEL_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
                  Dimension Size: 128), OPTIONAL
 ```
+This data structure of HDF5 based distance matrix/spatial weights contains 2 major parts: (1) the meta-data stored as HDF5 Attributes, and (2) the distance matrix or id variables stored in HDF5 Datasets.
 
 #### Attributes
 
@@ -170,6 +171,22 @@ The meta-data of the distance matrix/spatial weights are stored as HDF5 Attribut
 
 The definition of symmetric/asymmetric/square/non-square matrix is borrowed from linear algebra:
 > **Square matrix** is a matrix with the same number of rows and columns. **Symmetric matrix** is a square matrix that is equal to its transpose. **Asymmetric matrix** is a square matrix that at least some elements in the upper triangle are different from the corresponding elements in the lower triangle. **Non-square matrix** is a matrix with different number of rows and columns.
+
+Based on different types of matrix, the distance matrix/spatial weights can be stored in HDF5 Dataset in 3 ways: (1) Symmetrical distance matrix, (2) Asymmetrical distance matrix, and (3) Non-Square distance matrix. When read a HDF5 based distance matrix/spatial weights, the code logic could be
+``` c++
+ attributes = read_attributes();
+ if (attributes["is_symmetric"] == true) {
+    process_symmetric_distance_matrix();
+ } else {
+    if (attributes["rows"] == attributes["columns") {
+       process_asymmetric_distance_matrix();
+       // attributes["id_dataset_name"].length() == 1  origins/destinations
+       // attributes["id_dataset_name"].length() == 2  origins != destinations
+    } else {
+       process_nonsquare_distance_matrix();
+    }
+ }
+```
 
 #### Symmetrical distance matrix
 
@@ -299,21 +316,7 @@ LEHD_DHEL.h5
                  Dimension Size: 128) 
 ```
 
-When read a HDF5 based distance matrix/spatial weights, the logic could be
-```
- attributes = read_attributes();
- if (attributes["is_symmetric"] == true) {
-    process_symmetric_distance_matrix();
- } else {
-    if (attributes["rows"] == attributes["columns") {
-       process_asymmetric_distance_matrix();
-       // attributes["id_dataset_name"].length() == 1  origins/destinations
-       // attributes["id_dataset_name"].length() == 2  origins != destinations
-    } else {
-       process_nonsquare_distance_matrix();
-    }
- }
-```
+
 
 Other parameters when create a HDF5 distance matrix:
 
