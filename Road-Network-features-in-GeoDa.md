@@ -132,6 +132,40 @@ int (4bytes x n_query x n_query) the actual NxN distance matrix
 
 ### 7. HDF-5 Format for Distance Matrix and Generic Weights Matrix
 
-A distance matrix for travel cost is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of distance matrix (e.g. in the example of Chicago above, the size of the matrix could be around 8.7 Gb if saved as raw binary file on a hard disk), HDF-5 format will be adopted for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
+A distance matrix for travel cost is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of distance matrix (e.g. in the example of Chicago above, the size of the matrix is about 8.7 Gb if saved in raw binary file on a hard disk), HDF5 format will be adopted for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
 
-Specifically, the 2 dimensional distance matrix will be saved as a 2D matrix dataset in HDF-5 format. Besides, to indicate the relationship between observations, the observation ids will be saved as metadata in HDF-5 format in the order of the row-wise indices.
+Specifically, one distance matrix should be stored in one HDF5 file. There will be NO **HDF5 Group*** in this file. The 2 dimensional distance matrix will be stored as a 2D matrix **HDF5 dataset** in this file. The name of this dataset could be the dataset name of the query points or is same with the file name (without .h5 suffix). 
+
+```
+LEHD_blocks.h5
+  |
+  |--LEHD_blocks (2D dataset)
+```
+
+Besides, to indicate the relationship between observations, the observation ids could be stored in the same HDF5 file in another 1D **HDF5 dataset**. The name of this dataset could be defined in the **HDF5 Attribute** of the 2D matrix dataset.
+
+```
+LEHD_blocks.h5
+  |
+  |--LEHD_blocks (2D dataset)
+  |     |
+  |      -- {id_dataset_name: ids} (HDF5 Attribute)
+  |
+   --ids (1D dataset)
+```
+
+>The reason that id variables are NOT directly stored in **HDF5 Attribute** is due to the limitations of the "HDF5 Attribute": **Each attribute should be small (generally < 64k)**
+ 
+
+#### 7.1 Chunked Storage
+Normally, HDF5 uses row-major ordering and multi-dimensional data is flattened to disk. Therefore, it will be faster if you access the data by rows or blocks of rows. In case of a multi-threaded reading of HDF-5 and you will deal with your matrix by small chunks (e.g. 1000 x 1000) in your parallelized algorithm, you can setup the chunk size when you create a HDF5 file.
+
+#### 7.2 Compression 
+A number of compression filters are available in HDF5. Here is a table of the compression performance of 1024,000 random float data. By far the most commonly used is the GZIP (or DEFLATE) filter.  
+
+|Compressor|Compression time (ms)|Decompression time (ms)|Compressed by|
+|----------|---------------------|-----------------------|-------------|
+|  None    |9.0                  |7.8                    |0.0%         |
+| LZF      |67.8                 |24.9                   |8.95%        |
+| GZIP     |305.4                |67.2                   |17.05%       |
+| SZIP     |120.6                |107.7                  |15.56%       |
