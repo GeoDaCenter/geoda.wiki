@@ -134,30 +134,31 @@ int (4bytes x n_query x n_query) the actual NxN distance matrix
 
 A distance matrix for travel cost (e.g. time or distance) is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of the matrix (e.g. in the example of Chicago above, the size of the matrix is about 8.7 Gb if saved in raw binary file on a hard disk), GeoDa will use HDF5 format for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
 
-Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2) There will be NO HDF5 Group in this file. (3) The distance matrix will be stored as a **HDF5 Dataset**. (4) Any id variables will be stored as **HDF5 Dataset**. (5) All metadata will be stored as **HDF5 Attribute** of HDF5 File object. The figure below shows the data structure of HDF5 based distance matrix or spatial weights:
+Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2) There will be NO HDF5 Group in this file. (3) The distance matrix will be stored in a **HDF5 Dataset**. (4) Any id variables will be stored in other **HDF5 Datasets**. (5) All metadata will be stored as **HDF5 Attribute** of HDF5 File object. The figure below shows the data structure of HDF5 based distance matrix or spatial weights:
 
 ```
-LEHD_blocks.h5
+LEHD_DHEL.h5
   |     |
   |     | (HDF5 Attributes)
-  |     |-- dataset_name: LEHD_blocks //string, REQUIRED
+  |     |-- dataset_name: DistMatrix //string, REQUIRED
   |     |-- rows: 256  // int, REQUIRED
   |     |-- columns: 128  // int, REQUIRED
   |     |-- is_symmetric: FALSE // bool/8bit enum(FALSE=0, TRUE=1), REQUIRED
-  |      -- id_dataset_name: [row_ids, column_ids] // string array, OPTIONAL
+  |      -- id_dataset_name: [LEHD_ids, DHEL_ids] // string array, OPTIONAL
   |
-  |--LEHD_blocks (HDF5 dataset, Data Type: numeric, No. of Dimension: 2,
-  |               Dimension Size: 256x128)
+  |--DistMatrix (HDF5 dataset, Data Type: numeric, No. of Dimension: 2,
+  |               Dimension Size: 256x128), REQUIRED
   |
-  |--row_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1,
-  |           Dimension Size: 256) 
+  |--LEHD_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1,
+  |           Dimension Size: 256), OPTIONAL
   |
-   --column_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
-                 Dimension Size: 128) 
+   --DHEL_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
+                 Dimension Size: 128), OPTIONAL
 ```
+
 #### Attributes
 
-The meta-data of the distance matrix/spatial weights are stored as HDF5 Attributes of the HDF5 File Object. The attributes is a collection of key-value pairs, which are defined in the following table:
+The meta-data of the distance matrix/spatial weights are stored as HDF5 Attributes of the HDF5 File Object. The attributes is a collection of key-value pairs, which are defined in the table below:
 
 |Attribute Key Name|Attribute Value|Required?|Description|
 |------------------|---------------|---------|-----------|
@@ -172,7 +173,7 @@ The definition of symmetric/asymmetric/square/non-square matrix is borrowed from
 
 #### Symmetrical distance matrix
 
-If the distance matrix is symmetrical, then the upper diagonal part of the matrix will be flattened and saved in a one-dimensional array HDF5 dataset. The size of the 1D array is `N*(N-1)/2`. When read this HDF5 file, one can assume that the origins and destinations are same since the distance matrix is symmetrical. See the example below:
+If the distance matrix is symmetrical, then the upper diagonal part of the matrix will be flattened and saved in a one-dimensional array HDF5 dataset. The size of the 1D array is `N*(N-1)/2`. When read this HDF5 file and the attribute `is_symmetric` is TRUE, one can assume that the origins and destinations are same. See the example below:
 
 ```
 // 7.1 A symmetric matrix example: OD matrix, origins and destinations are same
@@ -248,51 +249,53 @@ LEHD_blocks.h5
           Dimension Size: 256) 
 ```
 
-For the case (2) when origins and destinations are different, two id variables (one for origins and one for destinations) should be stored in HDF5 Datasets with their names stored in HDF5 Attribute `"id_dataset_name"`. See the example below:
+For the case (2) when origins and destinations are **different**, two id variables (one for origins and one for destinations) should be stored in HDF5 Datasets with their names stored in HDF5 Attribute `"id_dataset_name"`. See the example below:
 
 ```
 // 7.5 An asymmetric matrix example: OD matrix, 
 // origins and destinations are different
 // with two id variables attached
-LEHD_blocks.h5
+LEHD_DHEL.h5
   |     |
-  |     |-- dataset_name: LEHD_blocks
+  |     |-- dataset_name: DistMatrix
   |     |-- rows: 256 
   |     |-- columns: 256 
   |     |-- is_symmetric: FALSE
-  |      -- id_dataset_name: [row_ids, column_ids] 
+  |      -- id_dataset_name: [LEHD_ids, DHEL_ids] 
   |
-  |--LEHD_blocks (HDF5 dataset, Data Type: numeric, No. of Dimension: 2, 
+  |--DistMatrix (HDF5 dataset, Data Type: numeric, No. of Dimension: 2, 
   |               Dimension Size: 256x256)
   |
-  |--row_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
+  |--LEHD_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
   |           Dimension Size: 256) 
   |
-   --column_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1,
+   --DHEL_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1,
                  Dimension Size: 256) 
 ```
 
 #### Non-Square distance matrix
 
+If the distance matrix is non-square, that means the number of rows is different than the number of columns. For example, when compute travel distance matrix, the origins and destinations (and their sizes) are different. In this case, the distance matrix will be stored as a 2D matrix in HDF5 Dataset, and the id variables for origins and destinations will be stored in two other HDF5 Datasets with their names stored in HDF5 Attribute `"id_dataset_name"`. See the example below:
+
 ```
 // 7.6 An non-square matrix example: OD matrix, 
 // origins and destinations are different
 // with two id variables attached
-LEHD_blocks.h5
+LEHD_DHEL.h5
   |     |
-  |     |-- dataset_name: LEHD_blocks
+  |     |-- dataset_name: DistMatrix
   |     |-- rows: 256 
   |     |-- columns: 128 
   |     |-- is_symmetric: FALSE
-  |      -- id_dataset_name: [row_ids, column_ids] 
+  |      -- id_dataset_name: [LEHD_ids, DHEL_ids] 
   |
-  |--LEHD_blocks (HDF5 dataset, Data Type: numeric, No. of Dimension: 2, 
+  |--DistMatrix (HDF5 dataset, Data Type: numeric, No. of Dimension: 2, 
   |               Dimension Size: 256x128)
   |
-  |--row_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
+  |--LEHD_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
   |           Dimension Size: 256) 
   |
-   --column_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
+   --DHEL_ids (HDF5 dataset, Data Type: Int or String, No. of Dimension: 1, 
                  Dimension Size: 128) 
 ```
 
