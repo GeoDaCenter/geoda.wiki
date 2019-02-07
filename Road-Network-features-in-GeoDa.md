@@ -299,6 +299,22 @@ LEHD_DHEL.h5
                  Dimension Size: 128) 
 ```
 
+When read a HDF5 based distance matrix/spatial weights, the logic could be
+```
+ attributes = read_attributes();
+ if (attributes["is_symmetric"] == true) {
+    process_symmetric_distance_matrix();
+ } else {
+    if (attributes["rows"] == attributes["columns") {
+       process_asymmetric_distance_matrix();
+       // attributes["id_dataset_name"].length() == 1  origins/destinations
+       // attributes["id_dataset_name"].length() == 2  origins != destinations
+    } else {
+       process_nonsquare_distance_matrix();
+    }
+ }
+```
+
 Other parameters when create a HDF5 distance matrix:
 
 #### 7.1 Chunked Storage
