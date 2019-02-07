@@ -130,11 +130,11 @@ char (1byte) '0' means no query ids, '1' means has query ids // currently only '
 int (4bytes x n_query x n_query) the actual NxN distance matrix
 ```
 
-### 7. <a name="#hdf5">HDF-5 Format for Distance Matrix and Generic GeoDa Weights </a>
+### 7. HDF-5 Format based Distance Matrix and Generic GeoDa Weights
 
-A distance matrix for travel cost is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of distance matrix (e.g. in the example of Chicago above, the size of the matrix is about 8.7 Gb if saved in raw binary file on a hard disk), HDF5 format will be adopted for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
+A distance matrix for travel cost (e.g. time or distance) is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of the matrix (e.g. in the example of Chicago above, the size of the matrix is about 8.7 Gb if saved in raw binary file on a hard disk), GeoDa will use HDF5 format for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
 
-Specifically, one distance matrix should be stored in one HDF5 file. There will be NO **HDF5 Group*** in this file. The 2-Dimensional distance matrix will be stored as a 2D matrix **HDF5 dataset** in this file. The name of this dataset could be the dataset name of the query points or is same with the file name (without .h5 suffix). For example:
+Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2) There will be NO **HDF5 Group*** in this file. (3) The 2-Dimensional distance matrix will be stored as a 2D matrix **HDF5 dataset** in this file. (4) The name of this dataset could be the dataset name of the query points or is same with the file name (without .h5 suffix). For example:
 
 ```
 LEHD_blocks.h5
@@ -142,7 +142,7 @@ LEHD_blocks.h5
   |--LEHD_blocks (2D matrix dataset)
 ```
 
-The above example ignores the id variable, which can be used to indicate the relationship between observations. If there is no additional information of id variable, then one could assume that row indexes are used for the distance matrix. Otherwise, the ids of observations could be stored in the same HDF5 file in another 1D **HDF5 dataset**. The name of this dataset could be defined in the **HDF5 Attribute** of the 2D matrix dataset. For example:
+The above example ignores the id variable, which can be used to indicate the relationship between observations. If there is no additional information of id variable, then one could assume that row indexes are used for the distance matrix. Otherwise, (5) the ids of observations should be stored in the same HDF5 file in another 1D **HDF5 dataset**. (6) The name of this dataset should be defined in the **HDF5 Attribute** of the 2D matrix dataset. For example:
 
 ```
 LEHD_blocks.h5
