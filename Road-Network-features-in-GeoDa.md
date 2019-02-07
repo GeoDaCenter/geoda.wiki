@@ -140,9 +140,25 @@ Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2
 LEHD_blocks.h5
   |
   |--LEHD_blocks (2D matrix dataset, Data Type: numeric)
+      |
+       -- {is_symmetric: false} (HDF5 Attribute)
+```
+There is one **HDF5 Attribute** `"is_symmetric"` of this dataset to indicate if this dataset is a symmetric distance matrix. If it is not a symmetric matrix, then the number of dimensions of this **HDF5 Dataset** should be 2. 
+
+#### 7.1 Symmetric distance matrix
+If it is not a symmetric matrix, the **HDF5 Attribute** `"is_symmetric"` should be `true`. For symmetric distance matrix, only the upper diagonal part of the matrix will be flattened and saved in a one-dimensional array HDF5 dataset. The number of dimensions of this **HDF5 Dataset** should be 1.
+
+```
+LEHD_blocks.h5
+  |
+  |--LEHD_blocks (1D array dataset, Data Type: numeric)
+      |
+       -- {is_symmetric: true} (HDF5 Attribute)
 ```
 
-The above example ignores the id variable, which can be used to indicate the relationship between the rows in matrix and observations in original dataset. If there is no additional information of id variable, then one could assume that row indexes are used for both the distance matrix and the original dataset. Otherwise, (5) the ids of observations should be stored in another 1D **HDF5 Dataset** in the same HDF5 file. (6) The name of this dataset should be defined in the **HDF5 Attribute** of the 2D matrix dataset. This key of this **HDF5 Attribute** is `id_dataset_name`, and the value is the actual dataset name (e.g. ids in following example). For example:
+The above example ignores the id variable, which can be used to indicate the relationship between the rows in matrix and observations in original dataset. If there is no additional information of id variable, then one can assume that the origins and destinations of the distance matrix are same, and row indexes are used for both the distance matrix and the original dataset. 
+
+Otherwise, (5) the ids of observations should be stored in another 1D **HDF5 Dataset** in the same HDF5 file. (6) The name of this dataset should be defined in the **HDF5 Attribute** of the 2D matrix dataset. This key of this **HDF5 Attribute** is `id_dataset_name`, and the value is the actual dataset name (e.g. ids in following example). For example:
 
 ```
 LEHD_blocks.h5
