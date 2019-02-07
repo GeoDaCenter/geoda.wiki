@@ -176,14 +176,15 @@ Based on different types of matrix, the distance matrix/spatial weights can be s
 ``` c++
  attributes = read_attributes();
  if (attributes["is_symmetric"] == true) {
-    process_symmetric_distance_matrix();
+    process_symmetric_distance_matrix(); //origins == destination
  } else {
     if (attributes["rows"] == attributes["columns") {
        process_asymmetric_distance_matrix();
-       // attributes["id_dataset_name"].length() == 1  origins/destinations
+       // including 2 cases:
+       // attributes["id_dataset_name"].length() == 1  origins == destinations
        // attributes["id_dataset_name"].length() == 2  origins != destinations
     } else {
-       process_nonsquare_distance_matrix();
+       process_nonsquare_distance_matrix(); // origins != destinations
     }
  }
 ```
