@@ -130,35 +130,36 @@ char (1byte) '0' means no query ids, '1' means has query ids // currently only '
 int (4bytes x n_query x n_query) the actual NxN distance matrix
 ```
 
-### 7. HDF-5 Format for Distance Matrix and Generic Weights Matrix
+### 7. <a href=#hdf5>HDF-5 Format for Distance Matrix and Generic GeoDa Weights </a>
 
 A distance matrix for travel cost is often a large dense matrix. This distance matrix can be used as a weights matrix that GeoDa can consume for spatial data analysis. Because of the size of distance matrix (e.g. in the example of Chicago above, the size of the matrix is about 8.7 Gb if saved in raw binary file on a hard disk), HDF5 format will be adopted for the storage of the distance matrix. Moreover, for compatibility purpose, the distance matrix will be structured using the generic weights format that GeoDa used. 
 
-Specifically, one distance matrix should be stored in one HDF5 file. There will be NO **HDF5 Group*** in this file. The 2 dimensional distance matrix will be stored as a 2D matrix **HDF5 dataset** in this file. The name of this dataset could be the dataset name of the query points or is same with the file name (without .h5 suffix). 
+Specifically, one distance matrix should be stored in one HDF5 file. There will be NO **HDF5 Group*** in this file. The 2-Dimensional distance matrix will be stored as a 2D matrix **HDF5 dataset** in this file. The name of this dataset could be the dataset name of the query points or is same with the file name (without .h5 suffix). For example:
 
 ```
 LEHD_blocks.h5
   |
-  |--LEHD_blocks (2D dataset)
+  |--LEHD_blocks (2D matrix dataset)
 ```
 
-Besides, to indicate the relationship between observations, the observation ids could be stored in the same HDF5 file in another 1D **HDF5 dataset**. The name of this dataset could be defined in the **HDF5 Attribute** of the 2D matrix dataset.
+The above example ignores the id variable, which can be used to indicate the relationship between observations. If there is no additional information of id variable, then one could assume that row indexes are used for the distance matrix. Otherwise, the ids of observations could be stored in the same HDF5 file in another 1D **HDF5 dataset**. The name of this dataset could be defined in the **HDF5 Attribute** of the 2D matrix dataset. For example:
 
 ```
 LEHD_blocks.h5
   |
-  |--LEHD_blocks (2D dataset)
+  |--LEHD_blocks (2D matrix dataset)
   |     |
   |      -- {id_dataset_name: ids} (HDF5 Attribute)
   |
-   --ids (1D dataset)
+   --ids (1D array dataset)
 ```
 
 >The reason that id variables are NOT directly stored in **HDF5 Attribute** is due to the limitations of the "HDF5 Attribute": **Each attribute should be small (generally < 64k)**
  
+Other parameters when create a HDF5 distance matrix:
 
 #### 7.1 Chunked Storage
-Normally, HDF5 uses row-major ordering and multi-dimensional data is flattened to disk. Therefore, it will be faster if you access the data by rows or blocks of rows. In case of a multi-threaded reading of HDF-5 and you will deal with your matrix by small chunks (e.g. 1000 x 1000) in your parallelized algorithm, you can setup the chunk size when you create a HDF5 file.
+Normally, HDF5 uses row-major ordering and multi-dimensional data is flattened to disk. Therefore, it will be faster if you access the data by rows or blocks of rows. In case of a multi-threaded reading of HDF5 dataset, if you plan to process the matrix by small chunks (e.g. 1000 x 1000) parallel, the flattened matrix will not be ideal . Use HDF5, you can setup the chunk size (e.g. 1000x1000) when you create a HDF5 dataset, so that the storage on disk will be optimized by the chunk size you specified to speed up the reading performance.
 
 #### 7.2 Compression 
 A number of compression filters are available in HDF5. Here is a table of the compression performance of 1024,000 random float data. By far the most commonly used is the GZIP (or DEFLATE) filter.  
@@ -169,3 +170,11 @@ A number of compression filters are available in HDF5. Here is a table of the co
 | LZF      |67.8                 |24.9                   |8.95%        |
 | GZIP     |305.4                |67.2                   |17.05%       |
 | SZIP     |120.6                |107.7                  |15.56%       |
+
+#### 7.3 Generic GeoDa Weights
+
+GeoDa supports two different weights format: GAL and GWT/KWT. Both GAL and GWT/KWT are ASCII based file format, which are not for storage efficiency. ESRI has a binary format .SWM for spatial weights. In Matlab community, spatial weights are stored as a 2D matrix using Matlab's .mat file. 
+
+> Since version 7.3, the .mat-file uses an HDF5 base format.
+
+HDF-5 format for distance matrix can be used as a replacement for GAL or GWT/KWT weights when the file size is too large to handle. In GeoDa, the weights (in-memory) can be represented using a sparse matrix. Then, save this sparse matrix in HDF5 format using compression filters. It is worth to note that, since the spatial weights (e.g. queen/rook, or distance based) created in GeoDa are very sparse, the **compression filters** has to be used when create a HDF5 based spatial weights for a better storage efficiency.
