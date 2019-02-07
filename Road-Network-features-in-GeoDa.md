@@ -173,7 +173,7 @@ The definition of symmetric/asymmetric/square/non-square matrix is borrowed from
 
 #### Symmetrical distance matrix
 
-If the distance matrix is symmetrical, then the upper diagonal part of the matrix will be flattened and saved in a one-dimensional array HDF5 dataset. The size of the 1D array is `N*(N-1)/2`. When read this HDF5 file and the attribute `is_symmetric` is TRUE, one can assume that the origins and destinations are same. See the example below:
+If the distance matrix is symmetrical, then the upper diagonal part of the matrix will be flattened and saved in a **one-dimensional array** HDF5 dataset. The size of the 1D array is `N*(N-1)/2`. When read this HDF5 file and the attribute `is_symmetric` is TRUE, one can assume that the origins and destinations are same. See the example below:
 
 ```
 // 7.1 A symmetric matrix example: OD matrix, origins and destinations are same
