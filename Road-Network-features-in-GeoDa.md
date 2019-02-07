@@ -158,16 +158,31 @@ LEHD_blocks.h5
 
 The above example ignores the id variable, which can be used to indicate the relationship between the rows in matrix and observations in original dataset. If there is no additional information of id variable, then one can assume that the origins and destinations of the distance matrix are same, and row indexes are used for both the distance matrix and the original dataset. 
 
-Otherwise, (5) the ids of observations should be stored in another 1D **HDF5 Dataset** in the same HDF5 file. (6) The name of this dataset should be defined in the **HDF5 Attribute** of the 2D matrix dataset. This key of this **HDF5 Attribute** is `id_dataset_name`, and the value is the actual dataset name (e.g. ids in following example). For example:
-
+Otherwise, (5) the ids of observations should be stored in another 1D **HDF5 Dataset** in the same HDF5 file. (6) The name of this dataset should be defined in the **HDF5 Attribute** of the 2D matrix dataset. This key of this **HDF5 Attribute** is `id_dataset_name`, and the value is the actual dataset name (e.g. ids in following example). For example: 
 ```
 LEHD_blocks.h5
   |
-  |--LEHD_blocks (2D matrix dataset, Data Type: numeric)
+  |--LEHD_blocks (2D SQUARE matrix dataset, Data Type: numeric)
   |     |
-  |      -- {id_dataset_name: ids} (HDF5 Attribute)
+  |     |-- {is_symmetric: false} (HDF5 Attribute)
+  |     |-- {id_dataset_name: ids} (HDF5 Attribute)
   |
-   --ids (1D array dataset, Data Type: Int or String)
+   --ids (1D array dataset, Data Type: Int or String) 
+```
+
+If the origins and destinations that are used to compute the travel distance matrix are not same, then both the ids of origins and destinations should be stored in this HDF5 file.
+
+```
+// 
+LEHD_blocks.h5
+  |
+  |--LEHD_blocks (2D NONSQUARE matrix dataset, Data Type: numeric)
+  |     |
+  |     |-- {is_symmetric: false} (HDF5 Attribute)
+  |     |-- {is_same_od: false} (HDF5 Attribute)
+  |     |-- {id_dataset_name: ids} (HDF5 Attribute)
+  |
+   --ids (2D matrix dataset, Data Type: Int or String) 
 ```
 
 >The reason that id variables are NOT directly stored in **HDF5 Attribute** is due to the limitations of the "HDF5 Attribute": **Each attribute should be small (generally < 64k)**
