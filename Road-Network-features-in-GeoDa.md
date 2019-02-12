@@ -138,6 +138,7 @@ Specifically, (1) only one distance matrix should be stored in one HDF5 file. (2
 
 ```
 LEHD_DHEL.h5
+(\ Root Group)
   |     |
   |     | (HDF5 Attributes)
   |     |-- dataset_name: DistMatrix //string, REQUIRED
@@ -197,6 +198,7 @@ If the distance matrix is symmetrical, then the upper diagonal part of the matri
 // 7.1 A symmetric matrix example: OD matrix, origins and destinations are same
 // without id variable
 LEHD_blocks.h5
+(\ Root Group)
   |     |
   |     |-- dataset_name: LEHD_blocks
   |     |-- rows: 256 
@@ -213,6 +215,7 @@ If there is an id variable associated with the origins/destinations, this id var
 // 7.2 A symmetric matrix example: OD matrix, origins and destinations are same 
 // with one id variable attached
 LEHD_blocks.h5
+(\ Root Group)
   |     |
   |     |-- dataset_name: LEHD_blocks
   |     |-- rows: 256 
@@ -236,6 +239,7 @@ In practice, there are two cases can generate asymmetrical distance matrix: (1) 
 // origins and destinations are same
 // without id variable
 LEHD_blocks.h5
+(\ Root Group)
   |     |
   |     |-- dataset_name: LEHD_blocks
   |     |-- rows: 256 
@@ -253,6 +257,7 @@ If there is an id variable associated with the origins/destinations, this id var
 // origins and destinations are same
 // with one id variable attached
 LEHD_blocks.h5
+(\ Root Group)
   |     |
   |     |-- dataset_name: LEHD_blocks
   |     |-- rows: 256 
@@ -274,6 +279,7 @@ For the case (2) when origins and destinations are **different**, two id variabl
 // origins and destinations are different
 // with two id variables attached
 LEHD_DHEL.h5
+(\ Root Group)
   |     |
   |     |-- dataset_name: DistMatrix
   |     |-- rows: 256 
@@ -300,6 +306,7 @@ If the distance matrix is non-square, that means the number of rows is different
 // origins and destinations are different
 // with two id variables attached
 LEHD_DHEL.h5
+(\ Root Group)
   |     |
   |     |-- dataset_name: DistMatrix
   |     |-- rows: 256 
