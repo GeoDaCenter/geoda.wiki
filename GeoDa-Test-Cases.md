@@ -1,9 +1,9 @@
 
-# Custom Breaks
+# 1. Custom Breaks
 
-## New Custom Breaks
+## 1.1 New Custom Breaks
 
-### Category Editor
+### 1.1.1 Category Editor
 
 > □ New<br/>
 > □ Edit Title<br/>
@@ -18,7 +18,7 @@
 > □ Manually sliding break<br/>
 > □ Brushing&Linking Histogram
 
-### Maps
+### 1.1.2 Maps
 
 1. Map->Change Current MapType ->Custom Breaks -> Create New Custom
 2. Cartogram->Classification Themes ->Custom Breaks -> Create New Custom
@@ -34,26 +34,26 @@
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-### Plots
+### 1.1.3 Plots
 
 1. Histogram ->Histogram Classification ->Create New Custom
 2. Parallel Coordinate Plot ->Classification Themes ->Create New Custom
 
 > □ make sure the default category editor is created from current plot
 
-# Histogram
+# 2. Histogram
 
-## Histogram Classification
+## 2.1 Histogram Classification
 
 > □ **Check if any "Custom Breaks" rendered correctly on canvas**
 ```
 E.g. Histogram: Crm_prp and "Custom Breaks": Crm_prs
 ```
 
-## Intervals
+## 2.2 Intervals
 > □ Choose Intervals `# of Intervals should be >= 1 and <= # of obs.`
 
-## View
+## 2.3 View
 > □ Display Statistics<br/>
 > □ Set Display Precision (after check "Display Statistics")<br/>
 > □ Set Display Precision on Axes 
