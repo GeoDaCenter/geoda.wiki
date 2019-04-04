@@ -5,38 +5,58 @@
 
 ### Category Editor
 
-□ New<br/>
-□ Edit Title<br/>
-□ Delete<br/>
-□ Assoc. Var.<br/>
-□ Breaks<br/>
-□ Color Scheme<br/>
-□ Categories<br/>
-□ Save Categories to Table<br/>
-□ Automatic Labels<br/>
-□ Manually editing "breaks 1/2/3/.."<br/>
-□ Manually sliding break<br/>
-□ Brushing&Linking Histogram
+> □ New<br/>
+> □ Edit Title<br/>
+> □ Delete<br/>
+> □ Assoc. Var.<br/>
+> □ Breaks<br/>
+> □ Color Scheme<br/>
+> □ Categories<br/>
+> □ Save Categories to Table<br/>
+> □ Automatic Labels<br/>
+> □ Manually editing "breaks 1/2/3/.."<br/>
+> □ Manually sliding break<br/>
+> □ Brushing&Linking Histogram
 
 ### Maps
 
 1. Map->Change Current MapType ->Custom Breaks -> Create New Custom
 2. Cartogram->Classification Themes ->Custom Breaks -> Create New Custom
-3. 
+3. Bubble Chart ->Classification Themes ->Custom Breaks -> Create New Custom
+4. Conditional Map ->Map Color Classification->Custom Breaks -> Create New Custom
+5. Conditional Map ->Verticle Bins Classification->Custom Breaks -> Create New Custom
+6. Conditional Map ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
+7. Conditional Histgram ->Verticle Bins Classification->Custom Breaks -> Create New Custom
+8. Conditional Histgram ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
+9. Conditional Scatter Plot ->Verticle Bins Classification->Custom Breaks -> Create New Custom
+10. Conditional Scatter Plot ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
+
+> □ make sure the default category editor is created from current map<br/>
+> □ make sure the changes in category editor (new custom breaks) is applied to current map
 
 ### Plots
 
 1. Histogram ->Histogram Classification ->Create New Custom
+2. Parallel Coordinate Plot ->Classification Themes ->Create New Custom
 
-□ make sure the default category editor is created from current histogram
+> □ make sure the default category editor is created from current plot
 
 # Histogram
 
 ## Histogram Classification
 
-□ Check if any "Custom Breaks" rendered correctly on canvas
+> □ **Check if any "Custom Breaks" rendered correctly on canvas**
 ```
-Histogram: Crm_prp and "Custom Breaks": Crm_prs
+E.g. Histogram: Crm_prp and "Custom Breaks": Crm_prs
 ```
+
+## Intervals
+> □ Choose Intervals `# of Intervals should be >= 1 and <= # of obs.`
+
+## View
+> □ Display Statistics<br/>
+> □ Set Display Precision (after check "Display Statistics")<br/>
+> □ Set Display Precision on Axes 
+
 
 
