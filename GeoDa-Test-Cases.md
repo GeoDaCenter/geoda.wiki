@@ -71,6 +71,12 @@
 > □ make sure the default category editor is created from current plot<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current plot
 
+## 1.2 Use existing "Custom Breaks"
+```
+Suppose we have a custom breaks named "Custom_breaks_1"
+```
+### maps
+> □ GeoDa Menu->Map->Custom Breaks->Custom_breaks_1 should pop-up variable selection dialog, and default variable is defined in "Custom_breaks_1"
 
 # 2. Histogram
 
