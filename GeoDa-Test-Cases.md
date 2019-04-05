@@ -76,7 +76,20 @@
 Suppose we have a custom breaks named "Custom_breaks_1"
 ```
 ### maps
-> □ GeoDa Menu->Map->Custom Breaks->Custom_breaks_1 should pop-up variable selection dialog, and default variable is defined in "Custom_breaks_1"
+> □ GeoDa Menu->Map->Custom Breaks->Custom_breaks_1 should pop-up variable selection dialog, and default variable is defined in Category Editor and category "Custom_breaks_1" will be loaded automatically
+
+### Project file (.gda)
+> □ GeoDa Menu->File->Save Project should save "Custom_breaks_1" meta-data in the .gda project file
+> □ GeoDa Menu->File->Open Project (or Drag-n-drop .gda file) should load "Custom_breaks_1" in Category Editor dialog; and also can be used in maps and plots
+ 
+### plots
+
+1. Histogram ->Histogram Classification ->Create New Custom
+> □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
+
+2. Parallel Coordinate Plot ->Classification Themes ->Create New Custom
+> □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
+
 
 # 2. Histogram
 
