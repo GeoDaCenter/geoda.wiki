@@ -1,4 +1,11 @@
+##### Table of Contents  
+[1. Custom Breaks](#custom_breaks)  
+[2. Histogram](#histogram)  
+[3. Conditional Map](#conditional_map)  
+[4. Conditional Histogram](#conditional_histogram)  
+[5. Conditional Scatter plot](#conditional_scatter_plot)  
 
+<a name="custom_breaks"/>
 # 1. Custom Breaks
 
 ## 1.1 New Custom Breaks
@@ -122,7 +129,7 @@ Suppose we have a custom breaks named "Custom_breaks_1"
 2. Parallel Coordinate Plot ->Classification Themes ->Create New Custom
 > □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
 
-
+<a name="histogram"/>
 # 2. Histogram
 
 ## 2.1 Histogram Classification
@@ -140,17 +147,23 @@ E.g. Histogram: Crm_prp and "Custom Breaks": Crm_prs
 > □ Set Display Precision (after check "Display Statistics")<br/>
 > □ Set Display Precision on Axes 
 
+<a name="conditional_map"/>
+
 # 3. Conditional Map
 
-> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)<br/>
 > □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
+
+<a name="conditional_histogram"/>
 
 # 4. Conditional Histogram
 
-> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Histogram Variable (one selection)
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Histogram Variable (one selection)<br/>
 > □ check Horizontal Cells (one selection) Vertical Cells (empty) Histogram Variable (one selection)
+
+<a name="conditional_scatter_plot"/>
 
 # 5. Conditional Scatter plot
 
-> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)<br/>
 > □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
