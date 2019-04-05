@@ -79,7 +79,7 @@ Suppose we have a custom breaks named "Custom_breaks_1"
 > □ GeoDa Menu->Map->Custom Breaks->Custom_breaks_1 should pop-up variable selection dialog, and default variable is defined in Category Editor and category "Custom_breaks_1" will be loaded automatically
 
 ### Project file (.gda)
-> □ GeoDa Menu->File->Save Project should save "Custom_breaks_1" meta-data in the .gda project file
+> □ GeoDa Menu->File->Save Project should save "Custom_breaks_1" meta-data in the .gda project file<br/>
 > □ GeoDa Menu->File->Open Project (or Drag-n-drop .gda file) should load "Custom_breaks_1" in Category Editor dialog; and also can be used in maps and plots
  
 ### plots
