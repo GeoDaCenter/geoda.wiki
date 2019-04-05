@@ -21,8 +21,8 @@
 ### 1.1.2 Maps
 
 1. Map->Change Current MapType ->Custom Breaks -> Create New Custom
-> □ for themeless map, Variable Settings dialog will be prompted to select variable, then category editor will be created using selected variable, "quantile" breaks, "sequential" color scheme, and "5" categories<br/>
-> □ for thematic map, make sure the default category editor is created from current map<br/>
+> □ for a themeless map, Variable Settings dialog will be prompted to select variable, then category editor will be created using selected variable, "quantile" breaks, "sequential" color scheme, and "5" categories<br/>
+> □ for a thematic map, make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
 2. Cartogram->Classification Themes ->Custom Breaks -> Create New Custom
@@ -45,11 +45,11 @@
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-7. Conditional Histgram ->Verticle Bins Classification->Custom Breaks -> Create New Custom
+7. Conditional Histogram ->Verticle Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-8. Conditional Histgram ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
+8. Conditional Histogram ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
@@ -76,7 +76,39 @@
 Suppose we have a custom breaks named "Custom_breaks_1"
 ```
 ### maps
-> □ GeoDa Menu->Map->Custom Breaks->Custom_breaks_1 should pop-up variable selection dialog, and default variable is defined in Category Editor and category "Custom_breaks_1" will be loaded automatically
+1. GeoDa Menu->Map->Custom Breaks->Custom_breaks_1
+> □  should pop-up variable selection dialog, and default variable is defined in Category Editor and category "Custom_breaks_1" will be loaded automatically
+
+2. Map window -> thematic map (e.g. box map) ->Change Map Type->Custom Breaks->Custom_breaks_1
+> □  check if Custom_breaks_1 breaks will replace breaks in existing thematic map
+
+3. Cartogram->Classification Themes ->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in current Cartogram
+
+4. Bubble Chart ->Classification Themes ->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current bubble chart
+
+5. Conditional Map ->Map Color Classification->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current conditional map
+
+6. Conditional Map ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current conditional map
+
+7. Conditional Map ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current conditional map
+
+8. Conditional Histogram ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Histogram
+
+9. Conditional Histogram ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Histogram
+
+10. Conditional Scatter Plot ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Scatter Plot 
+
+11. Conditional Scatter Plot ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
+>□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Scatter Plot 
+
 
 ### Project file (.gda)
 > □ GeoDa Menu->File->Save Project should save "Custom_breaks_1" meta-data in the .gda project file<br/>
@@ -108,5 +140,17 @@ E.g. Histogram: Crm_prp and "Custom Breaks": Crm_prs
 > □ Set Display Precision (after check "Display Statistics")<br/>
 > □ Set Display Precision on Axes 
 
+# 3. Conditional Map
 
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)
+> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
 
+# 4. Conditional Histogram
+
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Histogram Variable (one selection)
+> □ check Horizontal Cells (one selection) Vertical Cells (empty) Histogram Variable (one selection)
+
+# 5. Conditional Scatter plot
+
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)
+> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
