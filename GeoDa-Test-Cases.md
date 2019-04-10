@@ -5,6 +5,20 @@
 [4. Conditional Histogram](#conditional_histogram)  
 [5. Conditional Scatter plot](#conditional_scatter_plot)  
 [6. Correlogram](#Correlogram)  
+[7. Time](#Time)
+
+# 7. Time <a name="Time"/>
+
+### Time Editor
+
+> □ Double click to select "Ungrouped Variables" to "Variables to include" List <br/>
+> □ Click `>` button to move selected "Ungrouped Variables" to "Variables to include" List <br/>
+> □ Click `<` button to move selected "Variables to include" back to "Ungrouped Variables" List <br/>
+> □ "Variables to include" List: Double Click->Edit Time <br/>
+> □ "Variables to include" List: Right Click->Add Time <br/>
+> □ "Variables to include" List: Right Click->Remove Time <br/>
+> □ Click `>` button to create "Grouped Variables" <br/>
+> □ Save Space-Time Table/Weights button<br/>
 
 # 6. Correlogram <a name="Correlogram"/>
 
