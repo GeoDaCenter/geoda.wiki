@@ -11,14 +11,18 @@
 
 ### Time Editor
 
-> □ Double click to select "Ungrouped Variables" to "Variables to include" List <br/>
-> □ Click `>` button to move selected "Ungrouped Variables" to "Variables to include" List <br/>
-> □ Click `<` button to move selected "Variables to include" back to "Ungrouped Variables" List <br/>
-> □ "Variables to include" List: Double Click->Edit Time <br/>
-> □ "Variables to include" List: Right Click->Add Time <br/>
-> □ "Variables to include" List: Right Click->Remove Time <br/>
-> □ Click `>` button to create "Grouped Variables" <br/>
-> □ Save Space-Time Table/Weights button<br/>
+> 1 □ Double click to select "Ungrouped Variables" to "Variables to include" List <br/>
+> 2 □ Click `>` button to move selected "Ungrouped Variables" to "Variables to include" List <br/>
+> 3 □ Click `<` button to move selected "Variables to include" back to "Ungrouped Variables" List <br/>
+> 4 □ "Variables to include" List: Double Click->Edit Time <br/>
+> 5 □ "Variables to include" List: Right Click->Add Time <br/>
+> 6 □ "Variables to include" List: Right Click->Remove Time <br/>
+> 9 □ Click "Move Up" button to change the order of "variables to include"<br/>
+> 10 □ Click "Move Down" button to change the order of "variables to include"<br/>
+> 11 □ Click `>` button to create "Grouped Variables" <br/>
+> 12 □ Click `<` button to remove a created "Grouped Variables" <br/>
+> 13 □ Manually Edit Group "Name"<br/>
+> 14 □ Save Space-Time Table/Weights button<br/>
 
 # 6. Correlogram <a name="Correlogram"/>
 
