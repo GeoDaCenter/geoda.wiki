@@ -4,9 +4,41 @@
 [3. Conditional Map](#conditional_map)  
 [4. Conditional Histogram](#conditional_histogram)  
 [5. Conditional Scatter plot](#conditional_scatter_plot)  
+[6. Correlogram](#Correlogram)  
 
-<a name="custom_breaks"/>
-# 1. Custom Breaks
+# 6. Correlogram <a name="Correlogram"/>
+
+### Correlogram Parameters Dialog
+
+> □ Variable<br/>
+> □ Distance (Eudlidean/Arc mile/Arc km)<br/>
+> □ Number Bins: (1-100)<br/>
+> □ Max Distance: (1-100)<br/>
+> □ Max Distance Sliding bar <br/>
+> □ All Pairs <br/>
+> □ Random Sample <br/>
+> □ Sample Size <br/>
+> □ Use specified seed <br/>
+> □ Change seed button<br/>
+> □ Help button<br/>
+
+> □ Create a time-grouped variable and select "Time" period<br/>
+
+### Correlogram Plot Menu
+
+> □ Change Parameter <br/>
+> □ Edit LOWESS Parameter <br/>
+> □ View->Set Display Precision (applies on Statistics) <br/>
+> □ View->Set Display Precision on Axes <br/>
+> □ View->Display Statistics <br/>
+> □ View->Save Results <br/>
+
+### Correlogram Plot 
+
+> □ Select and Click on point(s) (update text on status bar)<br/>
+> □ Select on Histogram (no linking to other plots/maps is expected)<br/>
+
+# 1. Custom Breaks <a name="custom_breaks"/>
 
 ## 1.1 New Custom Breaks
 
