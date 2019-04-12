@@ -17,9 +17,13 @@
 > 4 □ Weights Interaction Button <br/>
 > 5 □ Weights Union Button <br/>
 > 6 □ Histogram Button <br/>
-> 6 □ Histogram Button <br/>
-> 6 □ Histogram Button <br/>
+> 7 □ Connectivity Map Button <br/>
+> 8 □ Connectivity Graph Button <br/>
+
 ### Weights Creation Dialog
+
+### Use Weights in Map
+
 
 
 # 7. Time <a name="Time"/>
