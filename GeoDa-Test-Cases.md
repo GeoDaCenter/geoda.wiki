@@ -45,6 +45,29 @@ Pay attention to the map using more than one time-variables (e.g. Cartogram): wh
 > 19 □ Check all plots using time-variable <br/>
 > 20 □ Using "Time Player" to update the time-variable in plot window <br/>
 
+### Table with Time Variable
+
+> 21 □ Change cell value in Time variable <br/>
+> 22 □ Delete Time variable in Table <br/>
+> 23 □ Selection Tool with Time variable<br/>
+> 24 □ Calculator with Time variable <br/>
+
+### Clusters with Time Variable
+
+> 25 □ Check Time variable works in all Cluster methods <br/>
+
+### Space with Time Variable
+
+> 26 □ Global Moran with Time variable <br/>
+> 27 □ Local Moran with Time variable <br/>
+> 28 □ Local G with Time variable <br/>
+> 29 □ Local Join Count with Time variable <br/>
+> 30 □ Local Geary with Time variable <br/>
+> 31 □ Correlogram with Time variable <br/>
+> 32 □ Average Chart with Time variable <br/>
+
+> 33 □ Regression with Time variable <br/>
+
 # 6. Correlogram <a name="Correlogram"/>
 
 ### Correlogram Parameters Dialog
