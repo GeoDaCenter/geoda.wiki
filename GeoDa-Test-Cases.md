@@ -24,6 +24,27 @@
 > 13 □ Manually Edit Group "Name"<br/>
 > 14 □ Save Space-Time Table/Weights button<br/>
 
+'''
+E.g. using NYC dataset, create grouped variable
+rent: rent2002, rent2005, rent2008
+yrhom: yrhom2002, yrhom2005, yrhom2008
+'''
+
+> 15 □ GeoDa Menu: File->Save Project to save time variable definitions in .gda file<br/>
+> 16 □ Load Space-Time Definition button from .gda Project file<br/>
+
+### Maps using Time variable
+
+> 17 □ Check all thematic maps using time-variable <br/>
+> 18 □ Using "Time Player" to update the time-variable in map window <br/>
+
+Pay attention to the map using more than one time-variables (e.g. Cartogram): when change "current time" in "Time Player", the time-variables should keep time "difference". For example, Cartogram using circle size "rent-2002" and circle color "yrh-2005". When "current time" changes from 2002 to 2005, the Cartogram should update its variable: cirle size "rent-2005" and circle color "yrh-2008"
+
+### Plots using Time variable
+
+> 19 □ Check all plots using time-variable <br/>
+> 20 □ Using "Time Player" to update the time-variable in plot window <br/>
+
 # 6. Correlogram <a name="Correlogram"/>
 
 ### Correlogram Parameters Dialog
