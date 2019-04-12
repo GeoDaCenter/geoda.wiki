@@ -6,6 +6,21 @@
 [5. Conditional Scatter plot](#conditional_scatter_plot)  
 [6. Correlogram](#Correlogram)  
 [7. Time](#Time)
+[8. Weights](#Weights)
+
+# 8. Weights <a name="Weights"/>
+
+### Weights Manager
+> 1 □ Create Button <br/>
+> 2 □ Load Button <br/>
+> 3 □ Remove Button <br/>
+> 4 □ Weights Interaction Button <br/>
+> 5 □ Weights Union Button <br/>
+> 6 □ Histogram Button <br/>
+> 6 □ Histogram Button <br/>
+> 6 □ Histogram Button <br/>
+### Weights Creation Dialog
+
 
 # 7. Time <a name="Time"/>
 
