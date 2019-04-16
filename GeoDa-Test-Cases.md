@@ -5,12 +5,65 @@
 [4. Conditional Histogram](#conditional_histogram)  
 [5. Conditional Scatter plot](#conditional_scatter_plot)  
 [6. Correlogram](#Correlogram)  
-[7. Time](#Time)
-[8. Weights](#Weights)
+[7. Time](#Time)  
+[8. Weights](#Weights)        
+[9. Map](#Map)
+
+# 9. Map<a name="Weights"/>
+
+#### Thematic Map
+Thematic map can be created using  "Map" menu, or using right click menu "Change Current Map Type"
+
+> 1 □ Quantile <br/>
+> 2 □ Percentile <br/>
+> 3 □ Box map (hinge=1.5)<br/>
+> 4 □ Box map (hinge=3.0)<br/>
+> 5 □ Standard deviation<br/>
+> 6 □ Standard deviation<br/>
+> 7 □ Unique values<br/>
+> 8 □ Colocation map (Note: right click menu in colocation map doesn't hava "Change Current Map Type" option) <br/>
+> 9 □ Natural breaks<br/>
+> 10 □ Equal intervals<br/>
+> 11 □ Custom breaks (see [Custom Breaks](#custom_breaks) test-cases)<br/> 
+> 12 □ Save Categories <br/>
+
+> 13 □ Rates->Raw Rates<br/>
+> 14 □ Rates->Excess Risk< <br/>
+> 15 □ Rates->Empirical Bayes <br/>
+> 16 □ Rates->Spatial Rates  <br/>
+> 17 □ Rates->Spatial Empirical Bayes<br/>
+> 18 □ Save Rates <br/>
+
+> 19 □ Themeless <br/>
+
+> 20 □ Connectivity (If no weights available, "No Weights Found" dialog should be shown.)<br/>
+
+> 21 □ Shape Centers->Add mean centers to Table <br/>
+> 22 □ Shape Centers->Add Centroids to Table <br/>
+> 23 □ Shape Centers->Display mean centers <br/>
+> 24 □ Shape Centers->Display centroids  <br/>
+> 25 □ Shape Centers->Save mean centers <br/>
+> 26 □ Shape Centers->Save centroids  <br/>
+
+Thiessen polygons should only work on points data.
+> 27 □ Thiessen Polygons->Display Thiessen Polygons <br/>
+> 28 □ Thiessen Polygons->Save Thiessen Polygons <br/>
+> 29 □ Thiessen Polygons->Save Duplicated Thiessen Polygons To Table <br/>
+
+#### Legend
+
+> 30 □ Right Click on title->Set Display Precision (of text in legend)<br/>
+> 31 □ Right Click on title->Use Scientific Notation(of text in legend)<br/>
+> 32 □ Right Click on title->Legend Background Color<br/>
+> 33 □ Right Click on title->Copy Legend to Clipboard<br/>
+> 34 □ Right Click on Color block ->Fill Color for ... (change fill color of a category) <br/>
+> 35 □ Right Click on Color block ->Outline Color for ... (change outline color of a category) <br/>
+> 36 □ Double Click on Color block should highlight related observations in map/plot<br/>
+
 
 # 8. Weights <a name="Weights"/>
 
-### Weights Manager
+### 8.1 Weights Manager
 > 1 □ Create Button <br/>
 > 2 □ Load Button <br/>
 > 3 □ Remove Button <br/>
@@ -20,16 +73,97 @@
 > 7 □ Connectivity Map Button <br/>
 > 8 □ Connectivity Graph Button <br/>
 
-### Weights Creation Dialog
-> 9 □  <br/>
-> 10 □  <br/>
-> 11 □  <br/>
-> 9 □  <br/>
-> 9 □  <br/>
-> 9 □  <br/>
-> 9 □  <br/>
+### 8.2 Weights Creation Dialog
 
-### Use Weights in Map
+When creating a weights file, check if its meta-data in Weights Manager dialog, as 
+well as its Histogram, Connectivity Map, and Connectivity Graph. When create a 
+GeoDa project (.gda) file, the meta-data of weights files should be saved in .gda project
+file. 
+
+#### Contiguity Weight
+> 9 □  Select ID Variable: dropdown list (check if duplicated values detected)<br/>
+> 10 □  Add ID Variable... button (check table for newly created ID variable) <br/>
+> 11 □  Queen contiguity/Rook contiguity (choose one option), save a weights file<<br/>
+> 12 □  Order of contiguity 1 - 2 - 3 - 4, save a weights file<<br/>
+> 13 □  Include lower orders (check to work), save a weights file<<br/>
+> 14 □  Precision threshold (using NYC data in Sample Data), save a weights file<<br/>
+
+#### Distance Weight
+Use lab [Distance-Based Spatial Weights](http://geodacenter.github.io/workbook/4b_dist_weights/lab4b.html) to verify 
+the 
+correctnes of weights 
+creation.
+> 15 □  X-coordinate variable and Y-coordinate variable (Centroids/Mean centers/variables e.g. x/y or lat/lng)<br/>
+> 16 □  Distance metric (Euclidean/Arc mile/Arc km)<br/>
+> 17 □  Distance Band: bandwidth input, and bandwidth sliding bar, save a weights file<br/>
+> 18 □  check "use inverse distance" and "power" value, save a weights file<<br/>
+
+> 19 □  K-Nearest neighbors: change "Number of neighbors", save a weights file<<br/>
+> 20 □  K-Nearest neighbors:  check "Use inverse distance?", save a weights file<<br/>
+> 21 □  K-Nearest neighbors:  set Power value for inverse distance, save a weights file<<br/>
+
+> 22 □  Adaptive Kernel: select kernel function (Uniform/Triangular/Epanechnikov/Quartic/Gaussian), save a weights file<<br/>
+> 23 □  Adaptive Kernel: check "Diagonal weights=1" or "Apply kernel to diagonal weights", save a weights file<<br/>
+> 24 □  Adaptive Kernel: check "Specify bandwidth", change sliding value , save a weights file<<br/>
+> 25 □  Adaptive Kernel: check "Adaptive bandwidth", change "number of neighbors", save a weights file<<br/>
+> 26 □  Adaptive Kernel: check "Use max knn distance as bandwidth", share the same value of "number of neighbors", save a weights file<<br/>
+
+### 8.3 Social Weight
+
+Use "Distance Weight" tab, and choose "Variables" instead of "Geometric centroids"
+> 27 □  When switch between "Geometric centroids" and "Variables", the bandwidth "values" and related sliding bar 
+should be updated. Re-open "Weights File Creation" dialog, should keep previous inputs.<br/>
+> 28 □  Select one or more-than-one variables <br/>
+> 29 □  Select "Transformation" option (Raw/Demean/Standardize Z/Standardize MAD)<br/>
+> 30 □  Replicate the above cases 16-26<br/>
+ 
+
+#### Use Weights in Map
+> 31 □  Map->Rate Calculated Map->Spatial Rate<br/>
+> 32 □  Map->Rate Calculated Map->Spatial Empirical Bayes<br/>
+> 32 □  In map window(right click menu)->Connectivity->Show Selection and neighbors: mouse over on map, the hover 
+object and its neighbors should be highlighted. <br/>
+> 33 □  In map window(right click menu)->Connectivity->Show Graph: mouse click on map, the hover object and its 
+neighbors should be highlighted with connection edges. <br/>
+
+> 34 □ Space->Univariate Moran's I </br>
+> 35 □ Space->Bivariate Moran's I </br>
+> 36 □ Space->Differential Moran's I</br>
+> 37 □ Space->Moran's I with EB Rate</br>
+
+> 38 □ Space->Univariate Local Moran's I</br>
+> 39 □ Space->Bivariate Local Moran's I</br>
+> 40 □ Space->Differential Local Moran's I</br>
+> 41 □ Space->Local Moran's I with EB Rate</br>
+
+> 42 □ Space->Local G </br>
+> 43 □ Space->Local G* </br>
+
+> 44 □ Space->Univariate Local Join Count</br>
+> 45 □ Space->Bivariate Local Join Count</br>
+> 46 □ Space->Multivariate Local Join Count</br>
+
+> 47 □ Space->Univariate Local Geary</br>
+> 48 □ Space->Multivariate Local Geary</br>
+
+#### Use Weights in Clusters 
+
+GeoDa can save "Spanning Tree" as a weights file. When running following test cases, 
+the "Spanning Tree" weights should be successfully loaded in Weights Manager.
+
+> 49 □ Clusters->Skater (run Skater, and "Save Spanning Tree" as a weights file) </br>
+> 50 □ Clusters->Redcap (run Redcap, and "Save Spanning Tree" as a weights file) </br>
+> 51 □ Clusters->Maxp (run Maxp) </br>
+
+#### Use Weights in Regression
+
+> 52 □ Regression Dialog: after specify Y and X, check Weights File. 
+The regression report should contains DIAGNOSTICS FOR SPATIAL DEPENDENCE </br>
+> 52 □ Regression Dialog: after specify Y and X, check Weights File. The regression report should contains DIAGNOSTICS FOR SPATIAL DEPENDENCE</br>
+> 53 □ Regression Dialog: after specify Y, X and weights. Check "Spatial Lag" option. Run results should contains a 
+SPATAIL LAG MODEL </br>
+> 54 □ Regression Dialog: after specify Y, X and weights. Check "Spatial Error" option. Run results should contains a 
+SPATAIL ERROR MODEL </br>
 
 
 
@@ -98,103 +232,144 @@ Pay attention to the map using more than one time-variables (e.g. Cartogram): wh
 
 ### Correlogram Parameters Dialog
 
-> □ Variable<br/>
-> □ Distance (Eudlidean/Arc mile/Arc km)<br/>
-> □ Number Bins: (1-100)<br/>
-> □ Max Distance: (1-100)<br/>
-> □ Max Distance Sliding bar <br/>
-> □ All Pairs <br/>
-> □ Random Sample <br/>
-> □ Sample Size <br/>
-> □ Use specified seed <br/>
-> □ Change seed button<br/>
-> □ Help button<br/>
+> 1 □ Variable<br/>
+> 2 □ Distance (Eudlidean/Arc mile/Arc km)<br/>
+> 3 □ Number Bins: (1-100)<br/>
+> 4 □ Max Distance: (1-100)<br/>
+> 5 □ Max Distance Sliding bar <br/>
+> 6 □ All Pairs <br/>
+> 7 □ Random Sample <br/>
+> 8 □ Sample Size <br/>
+> 9 □ Use specified seed <br/>
+> 10 □ Change seed button<br/>
+> 11 □ Help button<br/>
 
-> □ Create a time-grouped variable and select "Time" period<br/>
+> 12 □ Create a time-grouped variable and select "Time" period<br/>
 
 ### Correlogram Plot Menu
 
-> □ Change Parameter <br/>
-> □ Edit LOWESS Parameter <br/>
-> □ View->Set Display Precision (applies on Statistics) <br/>
-> □ View->Set Display Precision on Axes <br/>
-> □ View->Display Statistics <br/>
-> □ View->Save Results <br/>
+> 13 □ Change Parameter <br/>
+> 14 □ Edit LOWESS Parameter <br/>
+> 15 □ View->Set Display Precision (applies on Statistics) <br/>
+> 16 □ View->Set Display Precision on Axes <br/>
+> 17 □ View->Display Statistics <br/>
+> 18 □ View->Save Results <br/>
 
 ### Correlogram Plot 
 
-> □ Select and Click on point(s) (update text on status bar)<br/>
-> □ Select on Histogram (no linking to other plots/maps is expected)<br/>
+> 19 □ Select and Click on point(s) (update text on status bar)<br/>
+> 20 □ Select on Histogram (no linking to other plots/maps is expected)<br/>
+
+
+
+# 5. Conditional Scatter plot
+<a name="conditional_scatter_plot"/>
+
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)<br/>
+> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
+
+
+# 4. Conditional Histogram
+<a name="conditional_histogram"/>
+
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Histogram Variable (one selection)<br/>
+> □ check Horizontal Cells (one selection) Vertical Cells (empty) Histogram Variable (one selection)
+
+
+# 3. Conditional Map
+<a name="conditional_map"/>
+
+> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)<br/>
+> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
+
+# 2. Histogram
+<a name="histogram"/>
+
+### Histogram Classification
+
+> □ **Check if any "Custom Breaks" rendered correctly on canvas**
+```
+E.g. Histogram: Crm_prp and "Custom Breaks": Crm_prs
+```
+
+### Intervals
+> □ Choose Intervals `# of Intervals should be >= 1 and <= # of obs.`
+
+### View
+> □ Display Statistics<br/>
+> □ Set Display Precision (after check "Display Statistics")<br/>
+> □ Set Display Precision on Axes 
+
 
 # 1. Custom Breaks <a name="custom_breaks"/>
 
 ## 1.1 New Custom Breaks
 
-### 1.1.1 Category Editor
+### Category Editor
 
-> □ New<br/>
-> □ Edit Title<br/>
-> □ Delete<br/>
-> □ Assoc. Var.<br/>
-> □ Breaks<br/>
-> □ Color Scheme<br/>
-> □ Categories<br/>
-> □ Save Categories to Table<br/>
-> □ Automatic Labels<br/>
-> □ Manually editing "breaks 1/2/3/.."<br/>
-> □ Manually sliding break<br/>
-> □ Brushing&Linking Histogram
+> 1 □ New<br/>
+> 2 □ Edit Title<br/>
+> 3 □ Delete<br/>
+> 4 □ Assoc. Var.<br/>
+> 5 □ Breaks<br/>
+> 6 □ Color Scheme<br/>
+> 7 □ Categories<br/>
+> 8 □ Save Categories to Table<br/>
+> 9 □ Automatic Labels<br/>
+> 10 □ Manually editing "breaks 1/2/3/.."<br/>
+> 11 □ Manually sliding break<br/>
+> 12 □ Brushing&Linking Histogram
 
-### 1.1.2 Maps
+### Maps
 
-1. Map->Change Current MapType ->Custom Breaks -> Create New Custom
+13 Map->Change Current MapType ->Custom Breaks -> Create New Custom
 > □ for a themeless map, Variable Settings dialog will be prompted to select variable, then category editor will be created using selected variable, "quantile" breaks, "sequential" color scheme, and "5" categories<br/>
 > □ for a thematic map, make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-2. Cartogram->Classification Themes ->Custom Breaks -> Create New Custom
+14 Cartogram->Classification Themes ->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-3. Bubble Chart ->Classification Themes ->Custom Breaks -> Create New Custom
+15 Bubble Chart ->Classification Themes ->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-4. Conditional Map ->Map Color Classification->Custom Breaks -> Create New Custom
+16 Conditional Map ->Map Color Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-5. Conditional Map ->Verticle Bins Classification->Custom Breaks -> Create New Custom
+17 Conditional Map ->Verticle Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-6. Conditional Map ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
+18 Conditional Map ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-7. Conditional Histogram ->Verticle Bins Classification->Custom Breaks -> Create New Custom
+19 Conditional Histogram ->Verticle Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-8. Conditional Histogram ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
+20 Conditional Histogram ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-9. Conditional Scatter Plot ->Verticle Bins Classification->Custom Breaks -> Create New Custom
+21 Conditional Scatter Plot ->Verticle Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-10. Conditional Scatter Plot ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
+22 Conditional Scatter Plot ->Horizontal Bins Classification->Custom Breaks -> Create New Custom
 > □ make sure the default category editor is created from current map<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current map
 
-### 1.1.3 Plots
+### Plots
 
-1. Histogram ->Histogram Classification ->Create New Custom
+23 Histogram ->Histogram Classification ->Create New Custom
 > □ make sure the default category editor is created from current plot<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current plot
 
-2. Parallel Coordinate Plot ->Classification Themes ->Create New Custom
+24 Parallel Coordinate Plot ->Classification Themes ->Create New Custom
 > □ make sure the default category editor is created from current plot<br/>
 > □ make sure the changes in category editor (new custom breaks) is applied to current plot
 
@@ -203,87 +378,49 @@ Pay attention to the map using more than one time-variables (e.g. Cartogram): wh
 Suppose we have a custom breaks named "Custom_breaks_1"
 ```
 ### maps
-1. GeoDa Menu->Map->Custom Breaks->Custom_breaks_1
+25 GeoDa Menu->Map->Custom Breaks->Custom_breaks_1
 > □  should pop-up variable selection dialog, and default variable is defined in Category Editor and category "Custom_breaks_1" will be loaded automatically
 
-2. Map window -> thematic map (e.g. box map) ->Change Map Type->Custom Breaks->Custom_breaks_1
+26 Map window -> thematic map (e.g. box map) ->Change Map Type->Custom Breaks->Custom_breaks_1
 > □  check if Custom_breaks_1 breaks will replace breaks in existing thematic map
 
-3. Cartogram->Classification Themes ->Custom Breaks -> "Custom_breaks_1"
+27 Cartogram->Classification Themes ->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in current Cartogram
 
-4. Bubble Chart ->Classification Themes ->Custom Breaks -> "Custom_breaks_1"
+28 Bubble Chart ->Classification Themes ->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current bubble chart
 
-5. Conditional Map ->Map Color Classification->Custom Breaks -> "Custom_breaks_1"
+29 Conditional Map ->Map Color Classification->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current conditional map
 
-6. Conditional Map ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
+30 Conditional Map ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current conditional map
 
-7. Conditional Map ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
+31 Conditional Map ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current conditional map
 
-8. Conditional Histogram ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
+32 Conditional Histogram ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Histogram
 
-9. Conditional Histogram ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
+33 Conditional Histogram ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Histogram
 
-10. Conditional Scatter Plot ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
+34 Conditional Scatter Plot ->Verticle Bins Classification->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Scatter Plot 
 
-11. Conditional Scatter Plot ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
+35 Conditional Scatter Plot ->Horizontal Bins Classification->Custom Breaks -> "Custom_breaks_1"
 >□  check if Custom_breaks_1 breaks will replace breaks in the current conditional Scatter Plot 
-
 
 ### Project file (.gda)
-> □ GeoDa Menu->File->Save Project should save "Custom_breaks_1" meta-data in the .gda project file<br/>
-> □ GeoDa Menu->File->Open Project (or Drag-n-drop .gda file) should load "Custom_breaks_1" in Category Editor dialog; and also can be used in maps and plots
+> 36 □ GeoDa Menu->File->Save Project should save "Custom_breaks_1" meta-data in the .gda project file<br/>
+> 37 □ GeoDa Menu->File->Open Project (or Drag-n-drop .gda file) should load "Custom_breaks_1" in Category Editor 
+dialog; and also can be used in maps and plots
  
 ### plots
 
-1. Histogram ->Histogram Classification ->Create New Custom
-> □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
+Histogram ->Histogram Classification ->Create New Custom
+> 38 □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
 
-2. Parallel Coordinate Plot ->Classification Themes ->Create New Custom
-> □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
+Parallel Coordinate Plot ->Classification Themes ->Create New Custom
+> 39 □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
 
-<a name="histogram"/>
-# 2. Histogram
-
-## 2.1 Histogram Classification
-
-> □ **Check if any "Custom Breaks" rendered correctly on canvas**
-```
-E.g. Histogram: Crm_prp and "Custom Breaks": Crm_prs
-```
-
-## 2.2 Intervals
-> □ Choose Intervals `# of Intervals should be >= 1 and <= # of obs.`
-
-## 2.3 View
-> □ Display Statistics<br/>
-> □ Set Display Precision (after check "Display Statistics")<br/>
-> □ Set Display Precision on Axes 
-
-<a name="conditional_map"/>
-
-# 3. Conditional Map
-
-> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)<br/>
-> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
-
-<a name="conditional_histogram"/>
-
-# 4. Conditional Histogram
-
-> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Histogram Variable (one selection)<br/>
-> □ check Horizontal Cells (one selection) Vertical Cells (empty) Histogram Variable (one selection)
-
-<a name="conditional_scatter_plot"/>
-
-# 5. Conditional Scatter plot
-
-> □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)<br/>
-> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
