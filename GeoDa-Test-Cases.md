@@ -21,6 +21,13 @@
 > 8 □ Connectivity Graph Button <br/>
 
 ### Weights Creation Dialog
+> 9 □  <br/>
+> 10 □  <br/>
+> 11 □  <br/>
+> 9 □  <br/>
+> 9 □  <br/>
+> 9 □  <br/>
+> 9 □  <br/>
 
 ### Use Weights in Map
 
