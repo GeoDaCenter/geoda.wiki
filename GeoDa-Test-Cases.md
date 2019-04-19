@@ -7,9 +7,67 @@
 [6. Correlogram](#Correlogram)  
 [7. Time](#Time)  
 [8. Weights](#Weights)        
-[9. Map](#Map)
+[9. Map](#Map)     
+[10. Table](#Table)   
+[11. MDS](#MDS)   
+[12. PCA](#PCA)   
+[13. KMeans/KMedians/KMedoids](#KMeans)   
+[Special Test Dataset](#Special)
 
-# 9. Map<a name="Weights"/>
+# 13. KMeans/KMedians/KMedoids
+<a name="KMeans"/>
+
+> 1 □ Use geometric centroids (should be disabled table-only dataset) <br/>
+> 2 □ Number of Clusters: (should be less than the # of obs.) <br/>
+> 3 □ Distance Function (Euclidean/Manhattan) <br/>
+> 4 □ Minimum Bound: After check the box, user should be able to select a variable (e.g. population), and using 
+slider bar to set value as a minimum bound of a cluster<br/>
+> 5 □ Transformation: (Raw/Demean/Standardize Z/Standardize MAD)<br/>
+> 6 □ Initialization Method: KMeans++/Random (should expect different clustering results if iteration is low e.g. 1)
+<br/>
+> 7 □ Initialization Re-runs: <br/>
+> 8 □ Use specified seed (use can replicate results using specified seed) <br/>
+> 9 □ Maximum iterations:  <br/>
+> 10 □ Save Cluster in Field<br/>
+> 11 □ Summary <br/>
+
+# 12. PCA
+<a name="PCA"/>
+
+Please also try time-grouped variable and variable with NULL values
+> 1 □ Method: SVD / Eigen <br/>
+> 2 □ Transformation: (Raw/Demean/Standardize Z/Standardize MAD)<br/>
+> 3 □ Components (after "run" button, user should be able to select number of component.<br/>
+> 4 □ Save (PC# information dialog should be poped up)<br/>
+
+# 11. MDS
+<a name="MDS"/>
+
+> 1 □ Use Power Iteration (checkbox)<br/>
+> 2 □ # Max Iteration <br/>
+> 3 □ Distance Function (Euclidean/Manhattan)<br/>
+> 4 □ Transformamtion: (Raw/Demean/Standardize Z/Standardize MAD)<br/>
+> 5 □ MDS Save Results<br/>
+> 6 □ MDS Plot -> Create Weights<br/>
+
+
+# 10. Table 
+<a name="Table"/>
+
+> 1 □ Aggregate <br/>
+> 2 □ Merge <br/>
+> 3 □ Selection Tool<br/>
+> 4 □ Invert Selection<br/>
+> 5 □ Clear Selection<br/>
+> 6 □ Save Selection<br/>
+> 7 □ Move Selection to Top<br/>
+> 8 □ Calculator<br/>
+> 9 □ Add Variable<br/>
+> 10 □ Delete Variable<br/>
+> 11 □ Edit Variable Properties<br/>
+> 12 □ Encode<br/>
+
+# 9. Map<a name="Map"/>
 
 #### Thematic Map
 Thematic map can be created using  "Map" menu, or using right click menu "Change Current Map Type"
@@ -45,10 +103,20 @@ Thematic map can be created using  "Map" menu, or using right click menu "Change
 > 25 □ Shape Centers->Save mean centers <br/>
 > 26 □ Shape Centers->Save centroids  <br/>
 
-Thiessen polygons should only work on points data.
+Thiessen polygons should only work on points data. 
+Test Data:
+```
+https://github.com/GeoDaCenter/geoda/issues/1747
+```
+
 > 27 □ Thiessen Polygons->Display Thiessen Polygons <br/>
 > 28 □ Thiessen Polygons->Save Thiessen Polygons <br/>
 > 29 □ Thiessen Polygons->Save Duplicated Thiessen Polygons To Table <br/>
+
+When saving duplicated Thiessen polygons to table, e.g. row 2,4,8,9 are duplicated, 
+then row 4,8,9  will be marked with value 2 in a newly created column (e.g. DUP_IDS).
+So that user can simply select empty values in DUP_IDS column to export a dataset without 
+duplications.
 
 #### Legend
 
@@ -165,7 +233,9 @@ SPATAIL LAG MODEL </br>
 > 54 □ Regression Dialog: after specify Y, X and weights. Check "Spatial Error" option. Run results should contains a 
 SPATAIL ERROR MODEL </br>
 
+#### Special test dataset for weights creation
 
+> 55 □ Points data with invalid geometry entry https://github.com/GeoDaCenter/geoda/files/2574648/Archive.zip </br>
 
 # 7. Time <a name="Time"/>
 
@@ -424,3 +494,7 @@ Histogram ->Histogram Classification ->Create New Custom
 Parallel Coordinate Plot ->Classification Themes ->Create New Custom
 > 39 □ make sure the "Custom_breaks_1" category can be used in current plot<br/>
 
+# Special Test Dataset
+<a name="Special"/>
+
+> 1 □ Points data with invalid geometry entry https://github.com/GeoDaCenter/geoda/files/2574648/Archive.zip
