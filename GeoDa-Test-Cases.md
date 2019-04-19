@@ -179,8 +179,8 @@ creation.
 ### 8.3 Social Weight
 
 Use "Distance Weight" tab, and choose "Variables" instead of "Geometric centroids"
-> 27 □  When switch between "Geometric centroids" and "Variables", the bandwidth "values" and related sliding bar 
-should be updated. Re-open "Weights File Creation" dialog, should keep previous inputs.<br/>
+
+> 27 □  When switch between "Geometric centroids" and "Variables", the bandwidth "values" and related sliding bar should be updated. Re-open "Weights File Creation" dialog, should keep previous inputs.<br/>
 > 28 □  Select one or more-than-one variables <br/>
 > 29 □  Select "Transformation" option (Raw/Demean/Standardize Z/Standardize MAD)<br/>
 > 30 □  Replicate the above cases 16-26<br/>
@@ -189,10 +189,8 @@ should be updated. Re-open "Weights File Creation" dialog, should keep previous 
 #### Use Weights in Map
 > 31 □  Map->Rate Calculated Map->Spatial Rate<br/>
 > 32 □  Map->Rate Calculated Map->Spatial Empirical Bayes<br/>
-> 32 □  In map window(right click menu)->Connectivity->Show Selection and neighbors: mouse over on map, the hover 
-object and its neighbors should be highlighted. <br/>
-> 33 □  In map window(right click menu)->Connectivity->Show Graph: mouse click on map, the hover object and its 
-neighbors should be highlighted with connection edges. <br/>
+> 32 □  In map window(right click menu)->Connectivity->Show Selection and neighbors: mouse over on map, the hover object and its neighbors should be highlighted. <br/>
+> 33 □  In map window(right click menu)->Connectivity->Show Graph: mouse click on map, the hover object and its neighbors should be highlighted with connection edges. <br/>
 
 > 34 □ Space->Univariate Moran's I </br>
 > 35 □ Space->Bivariate Moran's I </br>
