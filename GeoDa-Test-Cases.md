@@ -151,10 +151,10 @@ file.
 #### Contiguity Weight
 > 9 □  Select ID Variable: dropdown list (check if duplicated values detected)<br/>
 > 10 □  Add ID Variable... button (check table for newly created ID variable) <br/>
-> 11 □  Queen contiguity/Rook contiguity (choose one option), save a weights file<<br/>
-> 12 □  Order of contiguity 1 - 2 - 3 - 4, save a weights file<<br/>
-> 13 □  Include lower orders (check to work), save a weights file<<br/>
-> 14 □  Precision threshold (using NYC data in Sample Data), save a weights file<<br/>
+> 11 □  Queen contiguity/Rook contiguity (choose one option), save a weights file <br/>
+> 12 □  Order of contiguity 1 - 2 - 3 - 4, save a weights file <br/>
+> 13 □  Include lower orders (check to work), save a weights file <br/>
+> 14 □  Precision threshold (using NYC data in Sample Data), save a weights file<br/>
 
 #### Distance Weight
 Use lab [Distance-Based Spatial Weights](http://geodacenter.github.io/workbook/4b_dist_weights/lab4b.html) to verify 
@@ -164,17 +164,17 @@ creation.
 > 15 □  X-coordinate variable and Y-coordinate variable (Centroids/Mean centers/variables e.g. x/y or lat/lng)<br/>
 > 16 □  Distance metric (Euclidean/Arc mile/Arc km)<br/>
 > 17 □  Distance Band: bandwidth input, and bandwidth sliding bar, save a weights file<br/>
-> 18 □  check "use inverse distance" and "power" value, save a weights file<<br/>
+> 18 □  check "use inverse distance" and "power" value, save a weights file<br/>
 
-> 19 □  K-Nearest neighbors: change "Number of neighbors", save a weights file<<br/>
-> 20 □  K-Nearest neighbors:  check "Use inverse distance?", save a weights file<<br/>
-> 21 □  K-Nearest neighbors:  set Power value for inverse distance, save a weights file<<br/>
+> 19 □  K-Nearest neighbors: change "Number of neighbors", save a weights file<br/>
+> 20 □  K-Nearest neighbors:  check "Use inverse distance?", save a weights file<br/>
+> 21 □  K-Nearest neighbors:  set Power value for inverse distance, save a weights file<br/>
 
-> 22 □  Adaptive Kernel: select kernel function (Uniform/Triangular/Epanechnikov/Quartic/Gaussian), save a weights file<<br/>
-> 23 □  Adaptive Kernel: check "Diagonal weights=1" or "Apply kernel to diagonal weights", save a weights file<<br/>
-> 24 □  Adaptive Kernel: check "Specify bandwidth", change sliding value , save a weights file<<br/>
-> 25 □  Adaptive Kernel: check "Adaptive bandwidth", change "number of neighbors", save a weights file<<br/>
-> 26 □  Adaptive Kernel: check "Use max knn distance as bandwidth", share the same value of "number of neighbors", save a weights file<<br/>
+> 22 □  Adaptive Kernel: select kernel function (Uniform/Triangular/Epanechnikov/Quartic/Gaussian), save a weights file<br/>
+> 23 □  Adaptive Kernel: check "Diagonal weights=1" or "Apply kernel to diagonal weights", save a weights file<br/>
+> 24 □  Adaptive Kernel: check "Specify bandwidth", change sliding value , save a weights file<br/>
+> 25 □  Adaptive Kernel: check "Adaptive bandwidth", change "number of neighbors", save a weights file<br/>
+> 26 □  Adaptive Kernel: check "Use max knn distance as bandwidth", share the same value of "number of neighbors", save a weights file<br/>
 
 ### 8.3 Social Weight
 
@@ -336,7 +336,7 @@ Pay attention to the map using more than one time-variables (e.g. Cartogram): wh
 <a name="conditional_scatter_plot"/>
 
 > □ check: Horizontal Cells (empty) Vertical Cells (one selection) Map Theme (one selection)<br/>
-> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection)
+> □ check Horizontal Cells (one selection) Vertical Cells (empty) Map Theme (one selection) <br/>
 
 
 # 4. Conditional Histogram
