@@ -23,8 +23,8 @@
 > 4 □ Minimum Bound: After check the box, user should be able to select a variable (e.g. population), and using 
 slider bar to set value as a minimum bound of a cluster<br/>
 > 5 □ Transformation: (Raw/Demean/Standardize Z/Standardize MAD)<br/>
-> 6 □ Initialization Method: KMeans++/Random (should expect different clustering results if iteration is low e.g. 1)
-<br/>
+> 6 □ Initialization Method: KMeans++/Random (should expect different clustering results if iteration is low e.g. 1) <br/>
+
 > 7 □ Initialization Re-runs: <br/>
 > 8 □ Use specified seed (use can replicate results using specified seed) <br/>
 > 9 □ Maximum iterations:  <br/>
@@ -192,10 +192,10 @@ Use "Distance Weight" tab, and choose "Variables" instead of "Geometric centroid
 > 32 □  In map window(right click menu)->Connectivity->Show Selection and neighbors: mouse over on map, the hover object and its neighbors should be highlighted. <br/>
 > 33 □  In map window(right click menu)->Connectivity->Show Graph: mouse click on map, the hover object and its neighbors should be highlighted with connection edges. <br/>
 
-> 34 □ Space->Univariate Moran's I </br>
-> 35 □ Space->Bivariate Moran's I </br>
-> 36 □ Space->Differential Moran's I</br>
-> 37 □ Space->Moran's I with EB Rate</br>
+> 34 □ Space->Univariate Moran's I                      </br>
+> 35 □ Space->Bivariate Moran's I                       </br>
+> 36 □ Space->Differential Moran's I      </br>
+> 37 □ Space->Moran's I with EB Rate       </br>
 
 > 38 □ Space->Univariate Local Moran's I</br>
 > 39 □ Space->Bivariate Local Moran's I</br>
