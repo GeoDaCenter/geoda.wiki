@@ -11,8 +11,30 @@
 [10. Table](#Table)   
 [11. MDS](#MDS)   
 [12. PCA](#PCA)   
-[13. KMeans/KMedians/KMedoids](#KMeans)   
+[13. KMeans/KMedians/KMedoids](#KMeans)  
+[14. Precision Setup](#Precision)
 [Special Test Dataset](#Special)
+
+# 14. Precion Setup
+<a name="Precision"/>
+
+By default, "false precision" will be ignored when display numbers in GeoDa. However, users should be able to set display precision of numbers manually.
+
+Try to (1) set display precision and (2) set display precision on axes on following maps and plots
+Check and uncheck "Always using fixed-point notation" will apply on integer numbers (e.g. 14 -> 14.00)
+
+> 1 □ Scatter plot <br/>
+> 2 □ Box plot <br/>
+In Histogram, check if "#obs" are displayed as integers and "Display Precision setup" have NO impact on it.
+> 3 □ Histogram plot <br/>
+> 4 □ Scatter plot matrix <br/>
+> 5 □ Bubble chart <br/>
+> 6 □ PCP chart <br/>
+> 7 □ Conditional Map <br/>
+> 8 □ Conditional Histogram <br/>
+> 9 □ Conditional scatter plot <br/>
+> 10 □ Correlogram <br/>
+
 
 # 13. KMeans/KMedians/KMedoids
 <a name="KMeans"/>
