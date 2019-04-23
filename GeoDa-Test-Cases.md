@@ -18,10 +18,10 @@
 # 14. Precion Setup
 <a name="Precision"/>
 
-By default, "false precision" will be ignored when display numbers in GeoDa. However, users should be able to set display precision of numbers manually.
+By default, "false precision" will be ignored when display numbers in GeoDa. However, users should be able to set display precision of numbers manually. <br/>
 
 Try to (1) set display precision and (2) set display precision on axes on following maps and plots
-Check and uncheck "Always using fixed-point notation" will apply on integer numbers (e.g. 14 -> 14.00)
+Check and uncheck "Always using fixed-point notation" will apply on integer numbers (e.g. 14 -> 14.00) <br/>
 
 > 1 □ Scatter plot <br/>
 > 2 □ Box plot <br/>
