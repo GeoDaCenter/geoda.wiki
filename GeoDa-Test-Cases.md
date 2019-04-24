@@ -12,7 +12,7 @@
 [11. MDS](#MDS)   
 [12. PCA](#PCA)   
 [13. KMeans/KMedians/KMedoids](#KMeans)  
-[14. Precision Setup](#Precision)
+[14. Precision Setup](#Precision)    
 [Special Test Dataset](#Special)
 
 # 14. Precion Setup
