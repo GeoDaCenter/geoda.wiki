@@ -12,8 +12,26 @@
 [11. MDS](#MDS)   
 [12. PCA](#PCA)   
 [13. KMeans/KMedians/KMedoids](#KMeans)  
-[14. Precision Setup](#Precision)    
+[14. Precision Setup](#Precision)   
+[15. Spatial Join](#SpatialJoin)    
 [Special Test Dataset](#Special)
+
+# 15. Spatial Join
+<a name="SpatialJoin"/>
+
+Test different cases of "spatial join" and "spatial assign" with different datasets.
+
+> 1 □ Working layer is a polygon-layer, and join layer is a point-layer; Join variable (Spatial Count)<br/>
+> 2 □ Working layer is a polygon-layer, and join layer is a point-layer; Join variable, Join Operation(Mean/Median/Standard deviation/Sum)<br/>
+
+If spatial joining a polygon-layer to another polygon-layer, it is possible that a polygon intersects with more than one polygon. In this case, a warning message should be raised that spatial objects being counted more than once.
+
+> 3 □ Working layer is a polygon-layer, and join layer is a polygon-layer; Join variable (Spatial Count)<br/>
+> 4 □ Working layer is a polygon-layer, and join layer is a polygon-layer; Join variable, Join Operation(Mean/Median/Standard deviation/Sum)<br/>
+
+Spatial assign case: 
+
+> 5 □ Working layer is a point-layer, and join layer is a polygon-layer; Select ID variable (optional) sequential ids will be used. -- the id of the polygon will be assigned to the point if point intersects with this polygon<br/>
 
 # 14. Precion Setup
 <a name="Precision"/>
@@ -150,6 +168,9 @@ duplications.
 > 35 □ Right Click on Color block ->Outline Color for ... (change outline color of a category) <br/>
 > 36 □ Double Click on Color block should highlight related observations in map/plot<br/>
 
+When creating a Hierarchical Map, there is an internal (in-memory) weight being created for visualizing connections between header-quarter(root) and members. Please check if this internal weights not being listed in weights manager or other dialogs (e.g. variable selection dialog (LISA etc.), regression dialog).
+
+> 37 □ Map->Hierarchical Map <br/>
 
 # 8. Weights <a name="Weights"/>
 
