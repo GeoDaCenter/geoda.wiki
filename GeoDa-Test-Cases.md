@@ -96,6 +96,7 @@ Please also try time-grouped variable and variable with NULL values
 
 > 1 □ Aggregate <br/>
 > 2 □ Merge <br/>
+> 2.1 □ merge a CSV file with a field name that is duplicated in original CSV file<br/>
 > 3 □ Selection Tool<br/>
 > 4 □ Invert Selection<br/>
 > 5 □ Clear Selection<br/>
@@ -106,6 +107,14 @@ Please also try time-grouped variable and variable with NULL values
 > 10 □ Delete Variable<br/>
 > 11 □ Edit Variable Properties<br/>
 > 12 □ Encode<br/>
+
+> 13 □ make sure field name can be changed to upper/lower case, e.g. ID->id or id->ID<br/>
+> 14 □ make sure no duplicate field name (case insensitive e.g. ID and id) can be added in a table<br/>
+
+> 15 □ make sure change field positions will be updated in variable selection dialog as well<br/>
+
+Special test cases
+> 16 □ a CSV file with duplicated field names<br/>
 
 # 9. Map<a name="Map"/>
 
