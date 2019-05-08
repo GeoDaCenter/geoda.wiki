@@ -25,3 +25,7 @@ For development, the logic to handle additional files when saving a DBF file:
 > 1. don't create a .prj file 
 > 2. don't create a .cpg file if no specific encoding is used in GeoDa
 > 3. only create a .cpg file when a specific encoding is used in GeoDa
+
+### Test cases:
+
+1. Open a dbf file in GeoDa. 
