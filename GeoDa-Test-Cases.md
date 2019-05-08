@@ -13,8 +13,15 @@
 [12. PCA](#PCA)   
 [13. KMeans/KMedians/KMedoids](#KMeans)  
 [14. Precision Setup](#Precision)   
-[15. Spatial Join](#SpatialJoin)    
+[15. Spatial Join](#SpatialJoin)   
+[16. I/O](#IO)                                             
 [Special Test Dataset](#Special)
+
+# 16. I/O
+<a name="IO"/>
+
+> 1  □ DBF encodings in GeoDa see:https://github.com/GeoDaCenter/geoda/wiki/DBF-encodings-in-GeoDa <br/>
+
 
 # 15. Spatial Join
 <a name="SpatialJoin"/>
