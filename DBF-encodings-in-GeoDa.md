@@ -1,7 +1,10 @@
 
 ### DBF encodings in GeoDa
 
-When saving a DBF file, it is possible a `.CPG` file is created if a specific encoding (e.g. GB2312 for Chinese characters) is used in GeoDa Table. The encoding information could be loaded from original dataset or specified manually by a user using Table->Encode menu.
+When saving a DBF file, it is possible a `.CPG` file is created if a specific encoding (e.g. GB2312 for Chinese characters) is used in GeoDa Table. The encoding information could be loaded from original dataset (see following discussion of `LDID` and `code page` in a .CPG file) or specified manually by a user using Table->Encode menu.
+
+
+#### 1. .CPG file
 
 A `.CPG` file is an optional file that can be used to specify the code page for identifying the character set to be used. From OGR's Shapefile/DBF driver page: [https://www.gdal.org/drv_shapefile.html](https://www.gdal.org/drv_shapefile.html)
 
@@ -11,6 +14,8 @@ A `.CPG` file is an optional file that can be used to specify the code page for 
 > LDID `valid Language Driver ID` is defined in http://www.autopark.ru/ASBProgrammerGuide/DBFSTRUC.HTM, and this page also shows which LDID value matches to which code page.
 
 Please note that:  **Shapefile's DBF table contains a valid Language Driver ID (LDID) value in its header.** However, the .CPG file has the highest priority.
+
+#### 2. How to deal with a .CPG file
 
 From GDAL/OGR source code, it seems that OGR provides the code to translate LDID to code page, which is used internally in GDAL/OGR. A code page value (instead of LDID value) can also be directly written in a .CPG file (e.g. "Big5" for Traditional Chinese). See the code here:
 
@@ -26,7 +31,7 @@ For development, the logic to handle additional files when saving a DBF file:
 > 2. don't create a .cpg file if no specific encoding is used in GeoDa
 > 3. only create a .cpg file when a specific encoding is used in GeoDa
 
-### Test cases:
+#### 3. Test cases:
 
 1. Open a dbf file in GeoDa (no .cpg file). When exporting to a new dbf file, no .cpg file should be created.
 
