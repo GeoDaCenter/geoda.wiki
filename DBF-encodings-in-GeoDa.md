@@ -28,4 +28,8 @@ For development, the logic to handle additional files when saving a DBF file:
 
 ### Test cases:
 
-1. Open a dbf file in GeoDa. 
+1. Open a dbf file in GeoDa (no .cpg file). When exporting the file to a new dbf file, no .cpg file should be created.
+
+2. Open a dbf file in GeoDa (with a .cpg file). When exporting the file to a new dbf file, the same .cpg file should be created with the new dbf file.
+
+3. Open a dbf file in GeoDa (no .cpg file). Manually specify encodings (e.g. Chinese Simplified). When exporting the file to a new dbf file, a .cpg file (with content `CP936`) should be created with the new dbf file.
