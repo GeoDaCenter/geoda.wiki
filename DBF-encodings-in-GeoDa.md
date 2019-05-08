@@ -28,8 +28,10 @@ For development, the logic to handle additional files when saving a DBF file:
 
 ### Test cases:
 
-1. Open a dbf file in GeoDa (no .cpg file). When exporting the file to a new dbf file, no .cpg file should be created.
+1. Open a dbf file in GeoDa (no .cpg file). When exporting to a new dbf file, no .cpg file should be created.
 
-2. Open a dbf file in GeoDa (with a .cpg file). When exporting the file to a new dbf file, the same .cpg file should be created with the new dbf file.
+2. Open a dbf file in GeoDa (with a .cpg file). When exporting to a new dbf file, the same .cpg file should be created with the new dbf file.
 
-3. Open a dbf file in GeoDa (no .cpg file). Manually specify encodings (e.g. Chinese Simplified). When exporting the file to a new dbf file, a .cpg file (with content `CP936`) should be created with the new dbf file.
+3. Open a dbf file in GeoDa (no .cpg file). Manually specify encodings (e.g. Chinese Simplified). When exporting to a new dbf file, a .cpg file (with content `CP936`) should be created with the new dbf file.
+
+4. Open a dataset with geometries (e.g. Guerry). When exporting to a new dbf file (table only), no .shp file should be created.
