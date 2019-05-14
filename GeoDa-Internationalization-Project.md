@@ -36,9 +36,9 @@ The above example shows the directory name (e.g. `es/`, `zh_CN/` following the `
 
 Before every GeoDa release, please follow the procedures below to create language packages for GeoDa.
 
-### Update Google spreadsheet with new to-be-translated items
+### 1. Get new "to-be-translated" items and updated Google spreadsheet
 
-#### 1. Create geoda.pot file from source files
+#### 1.1 Create geoda.pot file from source files
 
 To create a geoda.pot file, one can run the shell script under geoda_source_dir/internationalzation directory:
 ```Shell
@@ -51,7 +51,7 @@ This script will go through all the *.cpp and *.h files under geoda_source_dir d
 find .. \( -name '*.cpp' -o -name '*.h' \) -not -path "../BuildTools/*" | xargs xgettext -d geoda -s --keyword=_ -p ./ -o geoda.pot
 ```
 
-#### 2. Create xrc.pot file from source files
+#### 1.2 Create xrc.pot file from source files
 
 There are also strings defined in various xrc files (e.g. `menu.xrc`, `dialogs.xrc` etc). There is a python script `gen_po_from_xrc.py` that can be used to create a `xrc.pot` file.
 
@@ -59,23 +59,37 @@ There are also strings defined in various xrc files (e.g. `menu.xrc`, `dialogs.x
 python3 2_gen_po_from_xrc.py
 ```
 
-#### 3. Create a .CSV file with new to-be-translated items
+#### 1.3 Create a .CSV file with new "to-be-translated" items
 
-Update existing PO file (e.g. zh_CN.po, specified using argument --input) using POT files (geoda.pot and xrc.pot extracted from source code. New msgid with empty msgstr will be added into existing PO file and saved into a new file specified by argument --output')
+Get new items by comparing existing PO file (e.g. zh_CN.po, specified using argument --input) with new POT files (geoda.pot and xrc.pot extracted from source code). New msgid with empty msgstr will be written into a new PO file specified by argument --output
 
 ```Shell
-python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/zh_CN.po --output ./pofiles/new_zh_CN.po
+python3 3_get_diff_PO.py ./geoda.pot ./xrc.pot --input ./pofiles/zh_CN.po --output ./pofiles/new_zh_CN.po
+python po2csv.py ./pofiles/new_zh_CN.po ./new_zh_CN.csv
 ```
+#### 1.4 Manually check the new items in .CSV file and update it to Google SpreadSheet
 
-### Prepare Google spreadsheet files
+
+### 2. Use Google spreadsheet to create new PO/MO files for GeoDa language packages
+
+#### 2.1 Manually check the spreadsheet and download the csv file for each language
+
+#### 2.2 Convert .CSV file to .PO file
+
+#### 2.3 Use PoEdit to check .PO files
+
+#### 2.4 Copy .MO files to lang/ directory
+
+
+### 3. Prepare Google spreadsheet files
 
 The following section describes how the Google spreadsheet is prepared. They should NOT be executed again. 
 
-#### 1. Create geoda.pot file from source files
+#### 3.1 Create geoda.pot file from source files
 
-#### 2. Create xrc.pot file from source files
+#### 3.2 Create xrc.pot file from source files
 
-#### 3. Update existing PO file
+#### 3.3 Update existing PO file
 
 Update existing PO file (e.g. zh_CN.po, specified using argument --input) using POT files (geoda.pot and xrc.pot extracted from source code. New msgid with empty msgstr will be added into existing PO file and saved into a new file specified by argument --output')
 
@@ -83,7 +97,7 @@ Update existing PO file (e.g. zh_CN.po, specified using argument --input) using 
 python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/zh_CN.po --output ./pofiles/new_zh_CN.po
 ```
 
-#### 4. Generate .CSV file from PO file
+#### 3.4 Generate .CSV file from PO file
 
 Generate a .CSV file from .PO file, so that we can upload it to Google Spreadsheet. 
 
