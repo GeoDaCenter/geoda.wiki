@@ -71,17 +71,14 @@ Before every GeoDa release, please follow the procedures below to create languag
 
 ### Get latest translated items from Google
 
-The following scripts get latest translations of Chinese (zh_CN) and Spanish (es) from Google Sheets, and save the results to PO files, and last creat MO files for GeoDa.
+The following scripts get the latest translations of Chinese (zh_CN) and Spanish (es) from Google Sheets, and save the results to PO files, and last creat MO files for GeoDa.
 
 ```Shell
 python3 google_sheets_tool.py zh_CN --output ./pofiles/zh_CN.po
-# manually check the changes in ./pofiles/zh_CN.po
-msgfmt ./pofiles/zh_CN.po -o ./lang/zh_CN/GeoDa.mo
 
 python3 google_sheets_tool.py es --output ./pofiles/es.po
-msgfmt ./pofiles/es.po -o ./lang/es/GeoDa.mo
 ```
-**NOTE** After create PO files from Google Sheets, the best practice is to use Github Desktop to check and verify all changes in current PO files.
+**NOTE** After creating PO files from Google Sheets, the best practice is to use Github Desktop to check and verify all changes in current PO files.
 
 [[https://github.com/lixun910/images/blob/master/geoda_features/i18n_verify_github.png]]
 
@@ -131,7 +128,7 @@ python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/zh_CN.po --output 
 
 [[https://github.com/lixun910/images/blob/master/geoda_features/i18n_newPO_cmp_old.png]]
 
-#### 1.4 Create a CSV file that will be uploaded to Google Sheet to replace current one
+#### 1.4 Create a CSV file that will be uploaded to Google Sheet to replace the current one
 
 ```Shell
 python po2csv.py ./new_es.po ./es.csv
