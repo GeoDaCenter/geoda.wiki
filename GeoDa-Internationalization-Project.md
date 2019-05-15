@@ -4,9 +4,28 @@
 
 GeoDa Internationalization (I18n) and Localization(L10n) project aims to provide an online tool that GeoDa users could help to translate the GeoDa UI to different languages.
 
-For crowdsourcing, we use Google Spreadsheet with the public address [here](here). Anyone can access this spreadsheet, and edit the items of each translation.
+For crowdsourcing, we use Google Spreadsheet with the public address [here](https://docs.google.com/spreadsheets/d/1iZa4wCIyTDlIRYoW7229YoZWKZ0lmIiOFsCJG3ZVw-s/edit?usp=sharing). Anyone can access this spreadsheet, and edit the items of each translation.
 
 Before every GeoDa release, a program will be used to download the spreadsheet, extract edits for verification, and merge valid edits into GeoDa's language packages. 
+
+## How to contribute
+
+Please visit Google Sheet [here](https://docs.google.com/spreadsheets/d/1iZa4wCIyTDlIRYoW7229YoZWKZ0lmIiOFsCJG3ZVw-s/edit#gid=0). You can click on the sheet that you want to help to translate (see the table below)
+
+| Language | Sheet Name |
+|----------|------------|
+| Spanish | es |
+| 中文 |	zh_CN |
+
+* Column A contains the English messages that need to be translated (not editable)
+* Column B you can contribute by inputting proper translation in each cell
+* Column C you can input your email, GitHub alias, etc. so we can include your name in GeoDa's contribution list
+
+**Note**
+* Empty spaces should be reserved in translation
+* Placeholders (no need to translate): %d %s %f \t \n 
+* Symbols (no need to translate): >  < == =
+
 
 ## Background
 
@@ -94,7 +113,14 @@ The following section describes how the Google spreadsheet is prepared. They sho
 Update existing PO file (e.g. zh_CN.po, specified using argument --input) using POT files (geoda.pot and xrc.pot extracted from source code. New msgid with empty msgstr will be added into existing PO file and saved into a new file specified by argument --output')
 
 ```Shell
+python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/es.po --output ./pofiles/new_es.po
+
 python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/zh_CN.po --output ./pofiles/new_zh_CN.po
+
+python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/de.po --output ./pofiles/new_de.po
+
+python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/jp.po --output ./pofiles/new_jp.po
+
 ```
 
 #### 3.4 Generate .CSV file from PO file
@@ -104,5 +130,15 @@ Generate a .CSV file from .PO file, so that we can upload it to Google Spreadshe
 **Please not the .CSV file uses the character ` to separate values.**
 
 ```Shell
+python po2csv.py ./pofiles/new_es.po ./es.csv
+
 python po2csv.py ./pofiles/new_zh_CN.po ./zh_CN.csv
+
+python po2csv.py ./pofiles/new_jp.po ./jp.csv
+
+python po2csv.py ./pofiles/new_de.po ./de.csv
+```
+
+```
+msgfmt ./pofiles/es.po -o ./lang/es/GeoDa.mo
 ```
