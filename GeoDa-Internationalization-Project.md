@@ -39,7 +39,9 @@ Please visit Google Sheet [here](https://docs.google.com/spreadsheets/d/1iZa4wCI
 * Symbols (no need to translate): >  < == =
 
 
+## Embedded this Google Spreadsheet to a website
 
+<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRRrZqXc7n6oCksp3xxgP-dRCqh_koMMCYu7ES2pZZ3MVJv_6YVIpMqWsLXeUxvMPy3M1iJ9aQQ_DlT/pubhtml?widget=true&amp;headers=false"></iframe>
 
 ## Background
 
