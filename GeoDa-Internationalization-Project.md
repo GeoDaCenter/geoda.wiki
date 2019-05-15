@@ -139,9 +139,9 @@ python po2csv.py ./new_zh_CN.po ./zh_CN.csv
 
 #### 1.5 Upload CSV file to Google Sheets
 
-Please manually check CSV file before uploading it to Google Sheets. The name of the CSV file should be the same with the name of the Sheet, which should be a locale name (e.g. 'zh_CN.csv`)
+Please manually check CSV file before uploading it to Google Sheets. The name of the CSV file should be the same with the name of the Sheet, which should be a locale name (e.g. `zh_CN.csv`)
 
-When uploading a CSV file, please select the Sheet that you want to update ((e.g. 'zh_CN`). Then, use File->Import menu, and choose `Upload` tab, and select the CSV file from your local drive. The options should be configured as below:
+When uploading a CSV file, please select the Sheet that you want to update ((e.g. `zh_CN`). Then, use File->Import menu, and choose `Upload` tab, and select the CSV file from your local drive. The options should be configured as below:
 
 [[https://github.com/lixun910/images/blob/master/geoda_features/i18n_upload_google.png]]
 
@@ -151,7 +151,7 @@ When uploading a CSV file, please select the Sheet that you want to update ((e.g
 
 
 
-
+<br/><br/><br/><br/><br/><br/>
 ***
 
 ### 1. Get new "to-be-translated" items and updated Google spreadsheet
