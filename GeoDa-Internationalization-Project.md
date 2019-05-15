@@ -18,6 +18,8 @@ Please visit Google Sheet [here](https://docs.google.com/spreadsheets/d/1iZa4wCI
 |----------|------------|
 | Spanish | es |
 | 中文 |	zh_CN |
+| Deutsch | de |
+| 日本語	| jp |
 
    * Column A contains the English messages that need to be translated (not editable)
    * Column B you can contribute by inputting proper translation in each cell
