@@ -10,21 +10,33 @@ Before every GeoDa release, a program will be used to download the spreadsheet, 
 
 ## How to contribute
 
-Please visit Google Sheet [here](https://docs.google.com/spreadsheets/d/1iZa4wCIyTDlIRYoW7229YoZWKZ0lmIiOFsCJG3ZVw-s/edit#gid=0). You can click on the sheet that you want to help to translate (see the table below)
+Please visit Google Sheet [here](https://docs.google.com/spreadsheets/d/1iZa4wCIyTDlIRYoW7229YoZWKZ0lmIiOFsCJG3ZVw-s/edit#gid=0). 
+
+1. Click on the sheet that you want to help to translate (see the table below)
 
 | Language | Sheet Name |
 |----------|------------|
 | Spanish | es |
 | 中文 |	zh_CN |
 
-* Column A contains the English messages that need to be translated (not editable)
-* Column B you can contribute by inputting proper translation in each cell
-* Column C you can input your email, GitHub alias, etc. so we can include your name in GeoDa's contribution list
+   * Column A contains the English messages that need to be translated (not editable)
+   * Column B you can contribute by inputting proper translation in each cell
+   * Column C you can input your email, GitHub alias, etc. so we can include your name in GeoDa's contribution list
+
+2. Copy (Ctrl+C or Cmd+C) an item from Column A, and paste it (Ctrl+V or Cmd+V) to the left cell in Column B
+
+3. Edit the translation in the left cell (Please keep the bracket [ ])
+
+**Demo**
+
+[[https://github.com/lixun910/images/blob/master/geoda_features/i18n_demo.gif]]
 
 **Note**
 * Empty spaces should be reserved in translation
 * Placeholders (no need to translate): %d %s %f \t \n 
 * Symbols (no need to translate): >  < == =
+
+
 
 
 ## Background
@@ -51,11 +63,37 @@ I18n
 
 The above example shows the directory name (e.g. `es/`, `zh_CN/` following the `Locale Code`, which is simply a code that identifies one version of a language. It’s defined following the [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) and [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1) specs: two lower-case letters for the language, optionally followed by an underscore and two upper-case letters identifying the country or regional code.
 
-## Development
+## For Development
 
 Before every GeoDa release, please follow the procedures below to create language packages for GeoDa.
 
-### 1. Get new "to-be-translated" items and updated Google spreadsheet
+### Get latest translated items from Google
+
+The following scripts get latest translations of Chinese (zh_CN) and Spanish (es) from Google Sheets, and save the results to PO files, and last creat MO files for GeoDa.
+
+```Shell
+python3 google_sheets_tool.py zh_CN --output ./pofiles/zh_CN.po
+# manually check the changes in ./pofiles/zh_CN.po
+msgfmt ./pofiles/zh_CN.po -o ./lang/zh_CN/GeoDa.mo
+
+python3 google_sheets_tool.py es --output ./pofiles/es.po
+msgfmt ./pofiles/es.po -o ./lang/es/GeoDa.mo
+```
+**NOTE** After create PO files from Google Sheets, the best practice is to use Github Desktop to check and verify all changes in current PO files.
+
+[[https://github.com/lixun910/images/blob/master/geoda_features/i18n_verify_github.png]]
+
+After verifying all changes in PO files, one can commit the changes and push the new PO files to Github repo. Then, one can use `msgfmt` to create MO files from PO files:
+
+```Shell
+msgfmt ./pofiles/zh_CN.po -o ./lang/zh_CN/GeoDa.mo
+
+msgfmt ./pofiles/es.po -o ./lang/es/GeoDa.mo
+```
+
+### Update Google Sheets from source code
+
+Ongoing development will generate new UI items that need to be translated. One can use the following scripts to update PO files
 
 #### 1.1 Create geoda.pot file from source files
 
@@ -77,6 +115,47 @@ There are also strings defined in various xrc files (e.g. `menu.xrc`, `dialogs.x
 ```Shell
 python3 2_gen_po_from_xrc.py
 ```
+#### 1.3 Update existing PO file
+
+Update existing PO file (e.g. zh_CN.po, specified using argument --input) using POT files (geoda.pot and xrc.pot extracted from source code. New msgid with empty msgstr will be added into existing PO file and saved into a new file specified by argument --output')
+
+```Shell
+python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/es.po --output ./new_es.po
+
+python3 3_updatePO.py ./geoda.pot ./xrc.pot --input ./pofiles/zh_CN.po --output ./new_zh_CN.po
+```
+
+**NOTE** Please manually compare the new PO file with existing PO file to verify all newly added UI items. For example, using `vimdiff` to compare `./new_zh_CN.po` with `./pofiles/zh_CN.po`:
+
+[[https://github.com/lixun910/images/blob/master/geoda_features/i18n_newPO_cmp_old.png]]
+
+#### 1.4 Create a CSV file that will be uploaded to Google Sheet to replace current one
+
+```Shell
+python po2csv.py ./new_es.po ./es.csv
+
+python po2csv.py ./new_zh_CN.po ./zh_CN.csv
+```
+
+#### 1.5 Upload CSV file to Google Sheets
+
+Please manually check CSV file before uploading it to Google Sheets. The name of the CSV file should be the same with the name of the Sheet, which should be a locale name (e.g. 'zh_CN.csv`)
+
+When uploading a CSV file, please select the Sheet that you want to update ((e.g. 'zh_CN`). Then, use File->Import menu, and choose `Upload` tab, and select the CSV file from your local drive. The options should be configured as below:
+
+[[https://github.com/lixun910/images/blob/master/geoda_features/i18n_upload_google.png]]
+
+
+
+
+
+
+
+
+***
+
+### 1. Get new "to-be-translated" items and updated Google spreadsheet
+
 
 #### 1.3 Create a .CSV file with new "to-be-translated" items
 
