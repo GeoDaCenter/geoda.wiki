@@ -16,8 +16,9 @@ The I/O module is the entry point when calling libgdal functions. We design this
 
 ### 1. Data I/O using libgdal
 
-GeoDa uses GDAL/OGR to read/write vector data. That means nearly all GeoDa's (exposed) functionalities might take OGR geometries as input parameter(s). Therefore, it is crucial to determine that GeoDa C++ library can interface with GDAL/OGR objects.
+GeoDa uses GDAL/OGR to read/write vector data. That means GeoDa's public APIs will take OGR geometries as input values. Therefore, libgdal should be embeded inside GeoDa C++ library as well, so that libgeoda can either read and write spatial dataset that libgdal supports, or interface with GDAL/OGR objects from other C++ applications.
 
+When build GeoDa Library, libgal should be static linked so that there is no need to install libgdal manually if it's not existed. The problem is that libgdal has many dependencies (e.g. for different drivers: sqlite, mysql, libgeos, libproj etc.), so GeoDa library needs a "minimal" libgdal with no dependencies or, if any, dependencies should be statically linked to libgdal to avoid any issues of installing dependent libraries or compatibale issues.
 
 ```
 libgeoda
@@ -32,10 +33,6 @@ libgeoda
   |______ wxWidgets (non-gui, static linking)
   |______ CLAPACK/BLAS (static linking)
 ```
-
-When build GeoDa Library, libgal should be static linked so that there is no need to install libgal manually if it's not existed.
-
-The problem is libgdal has many dependencies (e.g. for different drivers: sqlite, mysql, libgeos, libproj etc.), so GeoDa Library needs a "minimal" libgdal with no dependencies or, if any, dependencies should be statically linked to libgdal to avoid any issues of installing dependent libraries or compatibale issues.
 
 By default, GeoDa library will be able to support some popular vector file formats because of using libgdal internally. These file formats include:
 
