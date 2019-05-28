@@ -12,7 +12,7 @@ The design of the architecture is shown in the following Figure. The major modul
 
 ## I/O module
 
-The I/O module is the entry point when calling libgdal functions. We design this module to be flexible enough that it can not only take advantage of static linked gdal library to read and write spatial dataset of different formats (see discussion below), but also has the ability to interoperate with existing geo-spatial libraries, such as: shapely/geopandas/pysal (python), or rgdal (R) etc.
+The I/O module is the entry point when calling libgdal functions. We design this module to be flexible enough that it can not only take advantage of static linked gdal library to read and write spatial dataset of different formats (see discussion below), but also has the ability to interoperate with existing geo-spatial libraries, such as: [GeoPandas](http://geopandas.org/)/[Pysal](http://pysal.org/) in Python environment, [sf](https://r-spatial.github.io/sf/index.html)/[rgdal](https://cran.r-project.org/web/packages/rgdal/index.html) in R environment, [Geotools](https://geotools.org/) in Java environment.
 
 ### 1. Data I/O using libgdal
 
