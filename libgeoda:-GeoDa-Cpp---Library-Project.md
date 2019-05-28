@@ -6,9 +6,9 @@ GeoDa library (or libgeoda) is a C++ library that provides core functionalities 
 
 # Architecture 
 
+The design of the architecture is shown in the following Figure. The major modules, such as `spatial regression`/`spatial analysis`/`clustering`, will be first separated from the user interface code. The functionalities of these modules will be exposed via some public APIs. These APIs will be fianlly wrapped by using SWIG for interfacing with other languages,  such as Python or Java. (Note: It is possible that we need to use Rcpp to wrap libgeoda for R.)
 ![](https://github.com/lixun910/images/blob/master/geoda_features/libgeoda-arch.png?raw=true)
 
-The design of the architecture is shown in the following Figure. The major modules, such as `spatial regression`/`spatial analysis`/`clustering`, will be first separated from the user interface code. The functionalities of these modules will be exposed via some public APIs. These APIs will be fianlly wrapped by using SWIG for interfacing with other languages,  such as Python or Java. (Note: It is possible that we need to use Rcpp to wrap libgeoda for R.)
 
 ## I/O module
 
