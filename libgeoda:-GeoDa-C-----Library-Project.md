@@ -63,9 +63,9 @@ w = gda.create_queen_weights(poly_id="fipsno")
 
 ### 2. Interoperation using WKB
 
-The libgdal's I/O module is also designed to interface with existing libraries in different programming environment, such as GeoPandas/Shapely/Pysal in Python environment, rgdal in R environment, [Geotools](https://geotools.org/) in Java environment. 
+The libgdal's I/O module is also designed to interface with existing libraries in different programming environment, such as [GeoPandas](http://geopandas.org/)/[Pysal](http://pysal.org/) in Python environment, [sf](https://r-spatial.github.io/sf/index.html)/[rgdal](https://cran.r-project.org/web/packages/rgdal/index.html) in R environment, [Geotools](https://geotools.org/) in Java environment. 
 
-Well-known text (WKT) is a text markup language for representing vector geometry objects on a map. A binary equivalent, known as well-known binary (WKB), is used to transfer and store the same information on many popular databases, such as Postgres/PostGIS extension, Sqlite/spatialite. It is also supported by all the geo-spatial libraries mentioned above. Therefore, we use WKB to exchange geometry objects between `libgeoda` and other geo-spatial libraries. 
+Well-known text (WKT) is a text markup language for representing vector geometry objects on a map. A binary equivalent, known as well-known binary (WKB), is used to transfer and store the same information on many popular databases, such as Postgres/PostGIS extension, Sqlite/spatialite. It is also supported by all the geo-spatial libraries mentioned above. For example, [sf](https://r-spatial.github.io/sf/index.html) in R, GeoPandas in Python uses well-known-binary serialisations written in C++/Rcpp for fast I/O with GDAL and GEOS. Therefore, we use WKB to exchange geometry objects between `libgeoda` and other geo-spatial libraries. 
 
 The attributes (table) data are exchanged directly in-memory between libgeoda and other programming languages. libgeoda uses STL vector to store numeric or string values. SWIG supports the conversion of data between C++ (libgdal) and other programming languages. 
 
@@ -77,6 +77,7 @@ Here is a list of geo-spatial libraries that libgeoda is designed to interface w
 | Shapely | Python |
 | PySAL | Python |
 | RGDAL | R |
+| SF | R |
 | GeoTools | Java |
 | (py)GDAL | Python |
 
@@ -93,23 +94,27 @@ gda = geoda.read_geopandas(nat)
 
 w = gda.create_queen_weights(poly_id="fipsno")
 ```
-### Interfacing with Shapely
-
-GeoPandas uses Shapely to for its geometry column.
-
+### Interfacing with PySAL
 ```python
-import geopandas
+import pysal
 
-nat = geopanda.read_file('/path/to/natregimes.shp')
-# nat is a geodatafrom object
-gda = geoda.read_geopandas(nat)
+shp = pysal.open('/path/to/natregimes.shp')
+dbf = pysal.open('/path/to/natregimes.dbf')
+
+gda = geoda.read_pysal(shp, dbf)
 
 w = gda.create_queen_weights(poly_id="fipsno")
 ```
 
-### Interfacing with PySAL
 
 ### Interfacing with RGDAL in R
+```R
+library(rgdal)
+library(rgeoda)
+nat <- readOGR('/path/to/natregimes.shp')
+
+gda <- rgeoda(nat)
+```
 
 ### Interfacing with GeoTools in Java
 
@@ -118,6 +123,7 @@ import java.io.File;
 import java.util.Map;
 import org.locationtech.jts.io.WKBReader;
 import org.locationtech.jts.io.WKBWriter;
+import io.github.GeoDa
 
 File file = new File("mayshapefile.shp");
 Map<String, String> connect = new HashMap();
@@ -144,6 +150,8 @@ while (iterator.hasNext()) {
   //Geometry geom = wkbReader.read(WKBReader.hexToBytes(wkb));
   collection.add(wkb);
 }
+
+GeoDa gda = new GeoDa(collection);
 ```
 
 ### Interfacing with GDAL/OGR in Python
@@ -158,11 +166,13 @@ daShapefile = 'data/natregimes.shp'
 driver = ogr.GetDriverByName('ESRI Shapefile')
 dataSource = driver.Open(daShapefile, 0) 
 layer = dataSource.GetLayer()
-featureCount = layer.GetFeatureCount()
-for feature in layer:
-  geom = feature.GetGeometryRef()
-  print(geom.Centroid().ExportToWkb())
-w = geoda.create_queen_weights
+# featureCount = layer.GetFeatureCount()
+# for feature in layer:
+#   geom = feature.GetGeometryRef()
+#   print(geom.Centroid().ExportToWkb())
+
+gda = geoda.read_gdal(layer)
+w = gda.create_queen_weights(poly_id="fipsno")
 ```
 
 ### Interfacing with PostGIS using psycopg2 in Python
@@ -179,7 +189,8 @@ curs.execute('select gid, geom as geom from natregimes;')
 for gid, geom in curs:
     shps[gid] = wkb.loads(geom, hex=True)
 
-w = geoda.create_queen_weights(shps)
+gda = geoda.read_pysal(shp, dbf)
+w = gda.create_queen_weights(poly_id="fipsno")
 ```
 
 # Appendix
