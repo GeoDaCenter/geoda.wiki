@@ -65,7 +65,9 @@ w = gda.create_queen_weights(poly_id="fipsno")
 
 The libgdal's I/O module is also designed to interface with existing libraries in different programming environment, such as [GeoPandas](http://geopandas.org/)/[Pysal](http://pysal.org/) in Python environment, [sf](https://r-spatial.github.io/sf/index.html)/[rgdal](https://cran.r-project.org/web/packages/rgdal/index.html) in R environment, [Geotools](https://geotools.org/) in Java environment. 
 
-Well-known text (WKT) is a text markup language for representing vector geometry objects on a map. A binary equivalent, known as well-known binary (WKB), is used to transfer and store the same information on many popular databases, such as Postgres/PostGIS extension, Sqlite/spatialite. It is also supported by all the geo-spatial libraries mentioned above. For example, [sf](https://r-spatial.github.io/sf/index.html) in R, GeoPandas in Python uses well-known-binary serialisations written in C++/Rcpp for fast I/O with GDAL and GEOS. Therefore, we use WKB to exchange geometry objects between `libgeoda` and other geo-spatial libraries. 
+Well-known text (WKT) is a text markup language for representing vector geometry objects on a map. A binary equivalent, known as well-known binary (WKB), is used to transfer and store the same information on many popular databases, such as Postgres/PostGIS extension, Sqlite/spatialite. 
+
+It is also supported by all the geo-spatial libraries mentioned above. For example, [sf](https://r-spatial.github.io/sf/index.html) in R uese WKB serialisations written in C++/Rcpp for fast I/O with GDAL and GEOS. Therefore, we use WKB to exchange geometry objects between `libgeoda` and other geo-spatial libraries. 
 
 The attributes (table) data are exchanged directly in-memory between libgeoda and other programming languages. libgeoda uses STL vector to store numeric or string values. SWIG supports the conversion of data between C++ (libgdal) and other programming languages. 
 
