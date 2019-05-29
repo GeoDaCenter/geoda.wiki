@@ -15,7 +15,7 @@ Welcome to the geoda wiki!
 * [Road Network features in GeoDa](https://github.com/GeoDaCenter/geoda/wiki/Road-Network-features-in-GeoDa)
 * [From "Aggregate" to "Dissolve" in GeoDa](https://github.com/GeoDaCenter/geoda/wiki/From-%22Aggregate%22-to-%22Dissolve%22-in-GeoDa)
 * [DBF encodings in GeoDa](https://github.com/GeoDaCenter/geoda/wiki/DBF-encodings-in-GeoDa)
-
+* [Flow-Based Cartogram](https://github.com/Flow-Based-Cartograms/go_cart)
 # Development
 
 * [GeoDa Test Cases](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-Test-Cases)
