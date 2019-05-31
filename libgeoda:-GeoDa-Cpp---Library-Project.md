@@ -223,9 +223,12 @@ pip3 install GDAL==2.4.0
 
 After running `./confgiure` libgdal, you can see there is a GDALmake.opt file, and in this file, the line start with `LIBS = ` shows how the libgeos and libproj4 are linked (e.g. `-lgeos_c)
 
-Using libgdal 2.4.0, for example
+libgdal needs C++11 since 2.4.0. To compatible with existing GeoDa project, we use libgdal 2.2.4 to disable C++11 using flag `--without-cpp11`.
+
+For example
 ```Bash
 ./configure --prefix=/Users/xunli/Downloads/test \
+            --without-cpp11 \
             --with-pg=no \
             --with-xml2=no \
             --without-mrf \
@@ -233,7 +236,10 @@ Using libgdal 2.4.0, for example
             --with-jpeg=internal \
             --without-grib \
             --without-openjpeg \
-            --with-libiconv-prefix="-L/usr/lib"
+            --with-libiconv-prefix="-L/usr/lib" \
+            --without-ld-shared \
+            CFLAGS="-Os -arch x86_64" CXXFLAGS="-Os -arch x86_64" LDFLAGS="-arch x86_64"
+
 ```
 
 In file `GDALmake.opt`, change the dynamic linking flags of libgeos and libproj to static linking flags. For example:
@@ -255,6 +261,17 @@ In file `GDALmake.opt`, change the dynamic linking flags of libgeos and libproj 
 
 *** Warning: Linking the shared library libgdal.la against the
 *** static library /usr/local/Cellar/geos/3.7.2/lib/libgeos_c.a is not portable!
+```
+
+### wxWidgets 3.1.2 non-ui build
+
+```Bash
+./configure --with-cocoa \
+            --disable-shared \
+            --enable-monolithic \
+            --disable-gui \
+            --prefix=/Users/xunli/Downloads/test/wx \
+            --with-macosx-version-min=10.13
 ```
 
 
