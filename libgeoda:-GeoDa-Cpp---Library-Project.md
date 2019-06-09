@@ -216,14 +216,26 @@ pip3 install GDAL==2.4.0
 
 ## Build a minimal libgdal
 
-### libgeos
+> Prerequisits:
 
+### libgeos
+Version 3.7.2
+Download link: https://github.com/libgeos/geos/archive/3.7.2.tar.gz
+```
+autogen.sh
+./configure --prefix=/media/psf/Home/Github/libgeoda/deps/geos/3.7.2/
+```
 
 ### libproj
-
-After running `./confgiure` libgdal, you can see there is a GDALmake.opt file, and in this file, the line start with `LIBS = ` shows how the libgeos and libproj4 are linked (e.g. `-lgeos_c)
-
+Version 5.2.0
+Download link: https://github.com/OSGeo/PROJ/archive/5.2.0.tar.gz
+```
+autogen.sh
+./configure --prefix=/media/psf/Home/Github/libgeoda/deps/proj/5.2.0/
+```
 libgdal needs C++11 since 2.4.0. To compatible with existing GeoDa project, we use libgdal 2.2.4 to disable C++11 using flag `--without-cpp11`.
+
+Download link: https://github.com/OSGeo/gdal/archive/v2.2.4.tar.gz
 
 For example
 ```Bash
@@ -240,7 +252,12 @@ For example
             --without-ld-shared \
             CFLAGS="-Os -arch x86_64" CXXFLAGS="-Os -arch x86_64" LDFLAGS="-arch x86_64"
 
+# bionic
+./configure --without-cpp11 --with-pg=no --with-xml2=no --without-mrf --with-libz=internal --with-jpeg=internal --without-grib --without-openjpeg --with-libiconv-prefix="-L/usr/local/lib" --without-ld-shared
 ```
+
+
+After running `./confgiure` libgdal, there is a GDALmake.opt file being created. In this file, the line starting with `LIBS = ` shows how the libgeos and libproj4 are linked (e.g. `-lgeos_c)
 
 In file `GDALmake.opt`, change the dynamic linking flags of libgeos and libproj to static linking flags. For example:
 
