@@ -266,19 +266,42 @@ In file `GDALmake.opt`, change the dynamic linking flags of libgeos and libproj 
 | `LIBS = $(SDE_LIB)  -L/usr/local/opt/proj/lib -lproj -L/usr/local/Cellar/geos/3.7.2/lib -lgeos_c -lpthread -ldl` | `LIBS = $(SDE_LIB)  /usr/local/opt/sqlite3/lib/libsqlite3.a /usr/local/opt/proj/lib/libproj.a /usr/local/Cellar/geos/3.7.2/lib/libgeos.a /usr/local/Cellar/geos/3.7.2/lib/libgeos_c.a -L/usr/lib -liconv -lpthread -ldl` |
 
 
+#### Ubuntu 18.04
+
 ```
-*** Warning: Linking the shared library libgdal.la against the
-*** static library /usr/local/opt/sqlite3/lib/libsqlite3.a is not portable!
 
-*** Warning: Linking the shared library libgdal.la against the
-*** static library /usr/local/opt/proj/lib/libproj.a is not portable!
+sudo apt-get install build-essential autoconf libtool m4 automake libtoolize
 
-*** Warning: Linking the shared library libgdal.la against the
-*** static library /usr/local/Cellar/geos/3.7.2/lib/libgeos.a is not portable!
+wget http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.13.tar.gz
+tar -xf libiconv-1.13.tar.gz
+cd libiconv-1.13/
+./configure --enable-static
+make && make install
+cd ..
 
-*** Warning: Linking the shared library libgdal.la against the
-*** static library /usr/local/Cellar/geos/3.7.2/lib/libgeos_c.a is not portable!
+wget https://github.com/libgeos/geos/archive/3.7.2.tar.gz
+tar -xf 3.7.2.tar.gz 
+cd geos-3.7.2/
+./autogen.sh
+./configure
+make && make install
+cd ..
+
+wget https://github.com/OSGeo/PROJ/archive/5.2.0.tar.gz
+tar -xf 5.2.0.tar.gz 
+cd PROJ-5.2.0/
+./autogen.sh
+./configure
+make && make install
+cd ..
+
+
+tar -xf gdal-2.2.4.tar.gz
+cd gdal-2.2.4/gdal/
+/configure --without-cpp11 --with-pg=no --with-xml2=no --without-mrf --with-libz=internal --without-grib --without-openjpeg --with-libiconv-prefix=/usr/local --without-ld-shared --with-static-proj4=/usr/local --without-jpeg12 --without-gif --without-jepg --disable-shared --enable-static
+make && make install
 ```
+NOTE: in Ubuntu, gdal will be configured with -g flag by default, so the static file will be huge. One needs to remove the -g flag manually to keep the static file small.
 
 ### wxWidgets 3.1.2 non-ui build
 
