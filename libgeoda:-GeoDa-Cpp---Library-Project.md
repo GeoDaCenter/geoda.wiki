@@ -23,15 +23,15 @@ When build GeoDa Library, libgal should be static linked so that there is no nee
 ```
 libgeoda
   |
-  |_____ libgdal (static linking)
+  |_____ libgdal (static lib)
   |        |
-  |        |_____ libgeos (static linking)
-  |        |_____ libproj (static linking)
+  |        |_____ libgeos (static lib)
+  |        |_____ libproj (static lib)
   |
-  |______ boost (static linking)
-  |______ ANN (static linking)
-  |______ wxWidgets (non-gui, static linking)
-  |______ CLAPACK/BLAS (static linking)
+  |______ boost (static lib)
+  |______ ANN (static lib)
+  |______ wxWidgets (non-gui, static lib)
+  |______ CLAPACK/BLAS (static lib)
 ```
 
 By default, GeoDa library will be able to support some popular vector file formats because of using libgdal internally. These file formats include:
