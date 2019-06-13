@@ -252,6 +252,10 @@ For example
             --without-ld-shared \
             CFLAGS="-Os -arch x86_64" CXXFLAGS="-Os -arch x86_64" LDFLAGS="-arch x86_64"
 
+# osx
+./configure --prefix=/Users/xunli/Downloads/test --without-cpp11 --with-pg=no --with-xml2=no --without-mrf --with-libz=internal --with-jpeg=internal --without-grib --without-openjpeg --with-libiconv-prefix="-L/usr/lib" --without-ld-shared CFLAGS="-Os -arch x86_64" CXXFLAGS="-Os -arch x86_64" LDFLAGS="-arch x86_64"
+
+
 # bionic
 ./configure --without-cpp11 --with-pg=no --with-xml2=no --without-mrf --with-libz=internal --with-jpeg=internal --without-grib --without-openjpeg --with-libiconv-prefix="-L/usr/local/lib" --without-ld-shared
 ```
