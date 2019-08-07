@@ -16,6 +16,8 @@ Please visit Google Sheet [here](https://docs.google.com/spreadsheets/d/1iZa4wCI
 
 | Language | Sheet Name |
 |----------|------------|
+| French | fr |
+| Russian | ru |
 | Spanish | es |
 | 中文 |	zh_CN |
 | Deutsch | de |
