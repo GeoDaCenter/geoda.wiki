@@ -27,9 +27,9 @@ Please visit Google Sheet [here](https://docs.google.com/spreadsheets/d/1iZa4wCI
    * Column B you can contribute by inputting proper translation in each cell
    * Column C you can input your email, GitHub alias, etc. so we can include your name in GeoDa's contribution list
 
-2. Copy (Ctrl+C or Cmd+C) an item from Column A, and paste it (Ctrl+V or Cmd+V) to the left cell in Column B
+2. Copy (Ctrl+C or Cmd+C) an item from Column A, and paste it (Ctrl+V or Cmd+V) to the right cell in Column B
 
-3. Edit the translation in the left cell (Please keep the bracket [ ])
+3. Edit the translation in the right cell (Please keep the bracket [ ])
 
 **Demo**
 
