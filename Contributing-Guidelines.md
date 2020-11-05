@@ -1,5 +1,5 @@
 
-Note: for now, since we don't have an automation testing platform, please fork geoda repo from https://github.com/lixun910/geoda (branch dev1.9), and @lixun910 will be responsible for checking the contributions before commit the contributions to official geoda repo: https://github.com/GeoDaCenter/geoda
+Note: for now, since we don't have an automation testing platform, please fork geoda repo from https://github.com/lixun910/geoda (branch v1.18), and @lixun910 will be responsible for checking the contributions before commit the contributions to official geoda repo: https://github.com/GeoDaCenter/geoda
 
 Coding standard: even though the existing project is not strictly following, but we encourage to follow the coding standard here: https://gist.github.com/lefticus/10191322
 
@@ -7,11 +7,11 @@ Coding standard: even though the existing project is not strictly following, but
 
 1. Use Github desktop client (suggested) to fork geoda repo from https://github.com/lixun910/geoda
 
-2. After fork, you will have a copy of geoda repo in your Github account, as well as a local copy on your computer. Then, in Github desktop client, please select branch "dev1.9" from your geoda repo.
+2. After the fork, you will have a copy of geoda repo in your Github account, as well as a local copy on your computer. Then, in Github desktop client, please select branch "v1.18" from your geoda repo.
 
 3. Write your code
 
-4. To commit your code to your repo, go to Github desktop client, you will find your "Uncommitted Changes". Write a summary, and description. Then, click "Commit to dev1.9". 
+4. To commit your code to your repo, go to Github desktop client, you will find your "Uncommitted Changes". Write a summary and description. Then, click "Commit to v1.18". 
 
 5. When you are ready to push your contribution to lixun910/geoda repo, use Github desktop client, click the "Pull Request" button (top right), and write a title and description. Then click "Send pull Request" button, your contribution will be sent to lixun910/geoda, and a ticket will be created for you to track.
 
