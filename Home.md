@@ -7,8 +7,8 @@ Welcome to the geoda wiki!
 
 # Open Tasks
 
-* [GeoDa API project](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-API-project)
-* [GeoDa Internationalization Project](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-Internationalization-Project)
+* ~~[GeoDa API project](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-API-project)~~
+* ~~[GeoDa Internationalization Project](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-Internationalization-Project)~~
 * ~~[GeoDa 中文化](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-%E4%B8%AD%E6%96%87%E5%8C%96)~~
 
 # GeoDa Features
