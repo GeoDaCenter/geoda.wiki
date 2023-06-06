@@ -20,3 +20,4 @@ Welcome to the geoda wiki!
 
 * [GeoDa Test Cases](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-Test-Cases)
 * [GeoDa Release Instructions](https://github.com/GeoDaCenter/geoda/wiki/GeoDa-Release-Instructions)
+* [Add Sample Datasets](https://github.com/GeoDaCenter/geoda/wiki/Add-Sample-Datasets)
