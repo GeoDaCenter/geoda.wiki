@@ -21,7 +21,7 @@ Note: the dbf file format has a number of limitations (see [here](https://gdal.o
 - Integer fields without an explicit width are treated as width 9, and extended to 10 or 11 if needed.
 - Integer64 fields without an explicit width are treated as width 18, and extended to 19 or 20 if needed.
 
-By default, the GDAL library will read the dbf and select the larger data type. For example, a numeric column with width 19/20 may hold as Real. For example, it is possible an Integer64 column with width 20 could be read as Real. 
+By default, the GDAL library will read the dbf and select the larger data type. For example, a numeric column with width 19/20 may hold as Real. So, it is possible an Integer64 column with width 20 could be read as Real. 
 
 There is one option `ADJUST_TYPE=YES/NO` that can be used to adjust Real->Integer/Integer64 or Integer64->Integer field types when possible. (see [Open options](https://gdal.org/drivers/vector/shapefile.html#open-options))
 
