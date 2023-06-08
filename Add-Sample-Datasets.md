@@ -17,11 +17,21 @@ Using ogr2ogr to append new shapefile to sample.sqlite, e.g.
 ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago Community Areas" -a_srs "EPSG:4326" Chicago_2020.shp
 ```
 
+Note: the dbf file format has a number of limitations (see [here](https://gdal.org/drivers/vector/shapefile.html)):
+- Integer fields without an explicit width are treated as width 9, and extended to 10 or 11 if needed.
+- Integer64 fields without an explicit width are treated as width 18, and extended to 19 or 20 if needed.
+
+By default, the GDAL library will read the dbf and select the larger data type. For example, a numeric column with width 19/20 may hold as Real. For example, it is possible an Integer64 column with width 20 could be read as Real. 
+
+There is one option `ADJUST_TYPE=YES/NO` that can be used to adjust Real->Integer/Integer64 or Integer64->Integer field types when possible. (see [Open options](https://gdal.org/drivers/vector/shapefile.html#open-options))
+
+Therefore, we need to add `-oo ADJUST_TYPE=YES` in the above ogr2ogr command.
+
 3. Add thumbnail image for new sample dataset under BuildTools/CommonDistFiles/web_plugins directory
 
 Using template.png with size 220 x 161
 Placing watermark-20.png on left corner
 
-4. Add web page for each sample dataset for [GeoDaCenter.github.io/data](https://geodacenter.github.io/data-and-lab/)
+4. Add web page for each sample dataset for [GeoDaCenter.github.io/data-and-lab](https://geodacenter.github.io/data-and-lab/)
 
 
