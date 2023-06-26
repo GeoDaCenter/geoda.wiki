@@ -95,6 +95,8 @@ msgfmt ./pofiles/zh_CN.po -o ./lang/zh_CN/GeoDa.mo
 msgfmt ./pofiles/es.po -o ./lang/es/GeoDa.mo
 ```
 
+Note: the best practice is using e.g. POEditor to edit the PO file, and create a MO file. Then, one can manually copy the MO file to the right location.
+
 ### Update Google Sheets from source code
 
 Ongoing development will generate new UI items that need to be translated. One can use the following scripts to update PO files
