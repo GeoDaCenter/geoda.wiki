@@ -14,7 +14,13 @@ const std::vector<wxString> GdaConst::sample_meta_urls;
 Using ogr2ogr to append new shapefile to sample.sqlite, e.g.
 
 ```shell
-ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago Community Areas" -t_srs "EPSG:4326" Chicago_2020.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago Community Areas" -t_srs "EPSG:4326"  Chicago\ CCA\ Profiles/Chicago_2020.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Ceara Zika" -t_srs "EPSG:4326" Ceara/ceara.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago Carjackings" -t_srs "EPSG:4326" Chicago\ Carjackings/Chicago_Carjackings.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago SDOH" -t_srs "EPSG:4326" Chicago\ SDOH/Chi-SDOH.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Oaxaca Development" -t_srs "EPSG:4326" Oaxaca/oaxaca.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Italy Community Banks" -t_srs "EPSG:4326" Italy\ Banks/italy_banks.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Spirals" spirals/spirals.shp
 ```
 
 Note: the dbf file format has a number of limitations (see [here](https://gdal.org/drivers/vector/shapefile.html)):
