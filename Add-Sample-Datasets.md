@@ -21,6 +21,14 @@ ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago SDOH" -oo ADJUST_
 ogr2ogr -update -append -f SQLite samples.sqlite -nln "Oaxaca Development" -oo ADJUST_TYPE=YES -t_srs "EPSG:4326" Oaxaca/oaxaca.shp
 ogr2ogr -update -append -f SQLite samples.sqlite -nln "Italy Community Banks" -oo ADJUST_TYPE=YES -t_srs "EPSG:4326" Italy\ Banks/italy_banks.shp
 ogr2ogr -update -append -f SQLite samples.sqlite -nln "Spirals" -oo ADJUST_TYPE=YES spirals/spirals.shp
+
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago Community Areas" -oo ADJUST_TYPE=YES Chicago\ CCA\ Profiles/Chicago_2020.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Ceara Zika" -oo ADJUST_TYPE=YES Ceara/ceara.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago Carjackings" -oo ADJUST_TYPE=YES Chicago\ Carjackings/Chicago_Carjackings.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago SDOH" -oo ADJUST_TYPE=YES Chicago\ SDOH/Chi-SDOH.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Oaxaca Development" -oo ADJUST_TYPE=YES Oaxaca/oaxaca.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Italy Community Banks" -oo ADJUST_TYPE=YES Italy\ Banks/italy_banks.shp
+ogr2ogr -update -append -f SQLite samples.sqlite -nln "Spirals" -oo ADJUST_TYPE=YES spirals/spirals.shp
 ```
 
 Note: the dbf file format has a number of limitations (see [here](https://gdal.org/drivers/vector/shapefile.html)):
