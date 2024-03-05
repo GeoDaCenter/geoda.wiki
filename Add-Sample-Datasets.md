@@ -29,6 +29,9 @@ ogr2ogr -update -append -f SQLite samples.sqlite -nln "Chicago SDOH" -oo ADJUST_
 ogr2ogr -update -append -f SQLite samples.sqlite -nln "Oaxaca Development" -oo ADJUST_TYPE=YES Oaxaca/oaxaca.shp
 ogr2ogr -update -append -f SQLite samples.sqlite -nln "Italy Community Banks" -oo ADJUST_TYPE=YES Italy\ Banks/italy_banks.shp
 ogr2ogr -update -append -f SQLite samples.sqlite -nln "Spirals" -oo ADJUST_TYPE=YES spirals/spirals.shp
+
+# overwrite a table
+ogr2ogr -update -overwrite -f SQLite samples.sqlite -nln "Chicago Community Areas" -oo ADJUST_TYPE=YES chicaog_2020_sdoh/Chicago_2020_sdoh.shp
 ```
 
 Note: the dbf file format has a number of limitations (see [here](https://gdal.org/drivers/vector/shapefile.html)):
